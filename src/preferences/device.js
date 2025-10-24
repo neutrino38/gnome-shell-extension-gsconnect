@@ -499,11 +499,6 @@ export const Panel = GObject.registerClass({
         this.actions.add_action(status_unpair);
 
         this.actions.add_action(this.settings.create_action('debug-packets'));
-        /*const debug_packets_on = new Gio.SimpleAction({name: 'debugpackets'});
-        debug_packets_on.connect('activate', this._deviceAction.bind(this.device));
-        this.settings.bind('debug-packets', debug_packets_on, 'enabled', 1);
-        this.actions.add_action(debug_packets_on); */
-
     }
 
     /**
@@ -1055,7 +1050,12 @@ export const Panel = GObject.registerClass({
             this._disabledPlugins = settings.get_strv('disabled-plugins');
 
         if (key === 'supported-plugins' || this._supportedPlugins === undefined)
+        {
             this._supportedPlugins = settings.get_strv('supported-plugins');
+            if (!this._supportedPlugins.includes("photo2") && this._supportedPlugins.includes("share")) {
+                this._supportedPlugins.push("photo2");
+            }
+        }
 
         this._enabledPlugins = this._supportedPlugins.filter(name => {
             return !this._disabledPlugins.includes(name);
@@ -1067,7 +1067,6 @@ export const Panel = GObject.registerClass({
 
     _addPlugin(name) {
         const plugin = plugins[name];
-
         const row = new SectionRow({
             height_request: 48,
             title: plugin.Metadata.label,
