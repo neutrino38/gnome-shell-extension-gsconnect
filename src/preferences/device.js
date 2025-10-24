@@ -1050,12 +1050,7 @@ export const Panel = GObject.registerClass({
             this._disabledPlugins = settings.get_strv('disabled-plugins');
 
         if (key === 'supported-plugins' || this._supportedPlugins === undefined)
-        {
             this._supportedPlugins = settings.get_strv('supported-plugins');
-            if (!this._supportedPlugins.includes("photo2") && this._supportedPlugins.includes("share")) {
-                this._supportedPlugins.push("photo2");
-            }
-        }
 
         this._enabledPlugins = this._supportedPlugins.filter(name => {
             return !this._disabledPlugins.includes(name);
