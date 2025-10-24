@@ -1,10 +1,10 @@
 'use strict';
 
-const { Gtk, Gdk, GObject, Gio, GLib, GdkPixbuf } = imports.gi;
+const { Gtk, Gdk, GObject, Gio, GLib } = imports.gi;
 
 var PhotoWindow = GObject.registerClass(
 class PhotoWindow extends Gtk.Window {
-    _init(device, cacheDir) {
+    _init(device, cacheDir, cache) {
         super._init({
             title: _('Photos - ') + device.name,
             default_width: 800,
@@ -12,10 +12,7 @@ class PhotoWindow extends Gtk.Window {
         });
 
         this.device = device;
-         
-        // Dossiers cache
-        this.fullDir = Gio.File.new_for_path(GLib.build_filenamev([cacheDir, 'full']));
-        this.thumbDir = Gio.File.new_for_path(GLib.build_filenamev([cacheDir, 'thumbs']));
+        this.cache = cache;
 
         const scrolled = new Gtk.ScrolledWindow({ vexpand: true });
         this.flowbox = new Gtk.FlowBox({
@@ -37,27 +34,14 @@ class PhotoWindow extends Gtk.Window {
         try {
             this.flowbox.foreach(child => this.flowbox.remove(child));
 
-            // Liste les fichiers locaux et affiche les vignettes
-            const cancellable = new Gio.Cancellable(); // Crée un objet Cancellable
-            const enumerator = await this.fullDir.enumerate_children_async(
-                Gio.FILE_ATTRIBUTE_STANDARD_NAME,
-                Gio.FileQueryInfoFlags.NOFOLLOW_SYMLINKS,
-                GLib.PRIORITY_DEFAULT,
-                cancellable);
-
-            const infos = await enumerator.next_files_async(10000,
-                GLib.PRIORITY_DEFAULT, cancellable);
-            enumerator.close_async(GLib.PRIORITY_DEFAULT, null, null);
+            const infos = await this.cache.listLocalPictures();
 
             const count = infos.length;
             this.set_title(`Photos - ${this.device.name} (${count})`);
 
             for (const info of infos) {
-                const name = info.get_name();
-                const thumbPath = this.thumbDir.get_child(name).get_path();
-                const picPath = this.fullDir.get_child(name).get_path();
-                if (GLib.file_test(picPath, GLib.FileTest.EXISTS)) {
-                    this._addThumbnail(thumbPath, picPath);
+                if (GLib.file_test(info.picPath, GLib.FileTest.EXISTS)) {
+                    this._addThumbnail(info);
                     continue;
                 }                
             }
@@ -89,18 +73,6 @@ class PhotoWindow extends Gtk.Window {
         }
     }
 
-    _deleteFile(filePath) {
-        const file = Gio.File.new_for_path(filePath);
-        file.delete_async(GLib.PRIORITY_DEFAULT, null, (f, res) => {
-            try {
-                f.delete_finish(res);
-            } catch (e) {
-                logError(e, `Failed to delete file ${filePath}`);
-            }
-        });
-        
-    }
-
     _deletePicture(path, pictPath, box) {
         const dialog = new Gtk.MessageDialog({
             transient_for: this,  // la fenêtre parente
@@ -112,12 +84,8 @@ class PhotoWindow extends Gtk.Window {
 
         dialog.connect('response', (widget, response) => {
             if (response === Gtk.ResponseType.YES) {
-                // Supprime le fichier original
-                this._deleteFile(pictPath);
-
-                // Supprime la vignette
-                this._deleteFile(path);
-
+                // Delete photo also on the mobile
+                this.cache.deletePicture(box._photoName, false, true);
                 // Retire le widget de la flowbox
                 this.flowbox.remove(box);
             }
@@ -176,16 +144,18 @@ class PhotoWindow extends Gtk.Window {
         return menu;
     }
 
-    _addThumbnail(path, pictPath) {
+    _addThumbnail(info) {
         const image = new Gtk.Image({ pixel_size: 128 });
+        const path = info.thumbPath;
         image.set_from_file(path);
         // Détecte double-clic
         const box = new Gtk.EventBox();
         box.add(image);
-        box._photoPath = pictPath;
+        box._photoPath = info.picPath;
+        box._photoName = info.name;
 
         // Menu contextuel
-        const menu = this._buildPictMenu(path, pictPath, box);
+        const menu = this._buildPictMenu(path, info.picPath, box);
 
         box.add_events(
             Gdk.EventMask.BUTTON_PRESS_MASK |  
