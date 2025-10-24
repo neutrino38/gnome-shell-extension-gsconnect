@@ -28,10 +28,16 @@ class PhotoUI extends GObject.Object {
     showPhotoWindow() {
         if (!this._window) {
             this._window = new PhotoWindow(this.device, this.cacheDir);
+            // Quand la fenêtre est fermée, on remet photoUI à null
+            this._window.connect('destroy', () => {
+                debug("Photo window closed.", this.device.name);
+                this._window = null;
+            });
         }
         else {
             // Refresh the content
             this._window.populate();
+            this._window.present();
         }
     }
 

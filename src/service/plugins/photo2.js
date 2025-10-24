@@ -235,7 +235,10 @@ class Photo2Plugin extends Plugin {
             sftpPlugin.mount();
         }
 
-        if (!this.photoUI) this.photoUI = new PhotoUI(this.device, this.cacheDir);
+        if (!this.photoUI) {
+            this.photoUI = new PhotoUI(this.device, this.cacheDir);
+        }
+
         this.photoUI.showPhotoWindow();
         this.downloadPhotos();
     }
@@ -243,6 +246,11 @@ class Photo2Plugin extends Plugin {
     handlePacket(packet) {
     }
 
+    stopDownload() {
+        debug("Stopping remote mobile filesystem.", this.device.name);
+        this.scancancel.cancel();
+        this.scancancel = new Gio.Cancellable();
+    }
 
 });
 
