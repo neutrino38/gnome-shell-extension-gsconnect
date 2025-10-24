@@ -1,10 +1,10 @@
 'use strict';
 
-const { Gtk, GObject, Gio, GLib, GdkPixbuf } = imports.gi;
+const { Gtk, GObject, Gio, GLib } = imports.gi;
 
 var PhotoWindow = GObject.registerClass(
 class PhotoWindow extends Gtk.Window {
-    _init(device, sharePlugin, cacheDir) {
+    _init(device, cacheDir) {
         super._init({
             title: _('Photos - ') + device.name,
             default_width: 800,
@@ -12,14 +12,10 @@ class PhotoWindow extends Gtk.Window {
         });
 
         this.device = device;
-        this.sharePlugin = sharePlugin;
-        this.cacheDir = cacheDir;
-
+         
         // Dossiers cache
-        this.fullDir = GLib.build_filenamev([this.cacheDir, 'full']);
-        this.thumbDir = GLib.build_filenamev([this.cacheDir, 'thumbs']);
-        GLib.mkdir_with_parents(this.fullDir, 0o755);
-        GLib.mkdir_with_parents(this.thumbDir, 0o755);
+        this.fullDir = Gio.File.new_for_path(GLib.build_filenamev([cacheDir, 'full']));
+        this.thumbDir = Gio.File.new_for_path(GLib.build_filenamev([cacheDir, 'thumbs']));
 
         const scrolled = new Gtk.ScrolledWindow({ vexpand: true });
         this.flowbox = new Gtk.FlowBox({
@@ -33,76 +29,37 @@ class PhotoWindow extends Gtk.Window {
         scrolled.add(this.flowbox);
         this.add(scrolled);
         this.show_all();
+        this.populate();
 
-        this._populate();
     }
 
-    async _populate() {
+    async populate() {
         try {
-            let photos = [];
+            this.flowbox.foreach(child => this.flowbox.remove(child));
 
-            if (this.device.connected) {
-                photos = await this.sharePlugin.listFiles('sdcard/DCIM/Camera/');
-                // Sauvegarde la liste dans un fichier JSON pour usage hors ligne
-                const cacheListPath = GLib.build_filenamev([this.cacheDir, 'photos.json']);
-                GLib.file_set_contents(cacheListPath, JSON.stringify(photos));
-            } else {
-                // Mode hors ligne : on lit les métadonnées depuis le cache
-                const cacheListPath = GLib.build_filenamev([this.cacheDir, 'photos.json']);
-                if (GLib.file_test(cacheListPath, GLib.FileTest.EXISTS)) {
-                    const [ok, contents] = GLib.file_get_contents(cacheListPath);
-                    if (ok)
-                        photos = JSON.parse(contents);
-                }
-            }
+            // Liste les fichiers locaux et affiche les vignettes
+            const cancellable = new Gio.Cancellable(); // Crée un objet Cancellable
+            const enumerator = await this.fullDir.enumerate_children_async(
+                Gio.FILE_ATTRIBUTE_STANDARD_NAME,
+                Gio.FileQueryInfoFlags.NOFOLLOW_SYMLINKS,
+                GLib.PRIORITY_DEFAULT,
+                cancellable);
 
-            for (let file of photos) {
-                if (!file.name.match(/\.(jpe?g|png|heic|webp)$/i))
-                    continue;
+            const infos = await enumerator.next_files_async(10000,
+                GLib.PRIORITY_DEFAULT, cancellable);
+            enumerator.close_async(GLib.PRIORITY_DEFAULT, null, null);
 
-                const fullPath = GLib.build_filenamev([this.fullDir, file.name]);
-                const thumbPath = GLib.build_filenamev([this.thumbDir, file.name]);
-
-                // Si la vignette existe → on l’utilise directement
+            for (const info of infos) {
+                const name = info.get_name();
+                const thumbPath = this.thumbDir.get_path();
                 if (GLib.file_test(thumbPath, GLib.FileTest.EXISTS)) {
-                    this._addThumbnail(thumbPath);
-                    continue;
-                }
-
-                // Sinon, on télécharge l’image si elle n’est pas en cache
-                if (!GLib.file_test(fullPath, GLib.FileTest.EXISTS)) {
-                    if (this.device.connected) {
-                        await this._downloadPhoto(file, fullPath);
-                    } else {
-                        continue; // hors ligne, skip
-                    }
-                }
-
-                // Crée une vignette à partir du cache local
-                await this._createThumbnail(fullPath, thumbPath);
-                this._addThumbnail(thumbPath);
+                        this._addThumbnail(thumbPath);
+                        continue;
+                }                
             }
-
             this.show_all();
         } catch (e) {
             logError(e, 'Failed to populate photos');
-        }
-    }
-
-    async _downloadPhoto(file, destPath) {
-        return new Promise((resolve, reject) => {
-            this.sharePlugin.receiveFile(file.path, destPath)
-                .then(() => resolve())
-                .catch(reject);
-        });
-    }
-
-    async _createThumbnail(srcPath, destPath) {
-        try {
-            const pixbuf = GdkPixbuf.Pixbuf.new_from_file_at_size(srcPath, 256, 256);
-            pixbuf.savev(destPath, 'jpeg', ['quality'], ['85']);
-        } catch (e) {
-            logError(e, 'Thumbnail generation failed');
         }
     }
 
@@ -112,3 +69,5 @@ class PhotoWindow extends Gtk.Window {
         this.flowbox.add(image);
     }
 });
+
+export default PhotoWindow;
