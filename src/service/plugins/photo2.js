@@ -19,7 +19,7 @@ export const Metadata = {
             outgoing: [],
         },
     },
-    incomingCapabilities: [],
+    incomingCapabilities: ['kdeconnect.sftp'],
     outgoingCapabilities: [],
     version: 1,
 };
