@@ -337,6 +337,9 @@ const Device = GObject.registerClass({
         // Only write GSettings if something has changed
         const currentSupported = this.settings.get_strv('supported-plugins');
 
+        debug("Remote mobile support the following plugins: " + supported.sort().join(', '), 
+              this.name);
+
         if (currentSupported.join('') !== supported.sort().join(''))
             this.settings.set_strv('supported-plugins', supported);
 
@@ -1063,6 +1066,9 @@ const Device = GObject.registerClass({
     }
 
     _loadPlugin(name) {
+
+        debug("Loading plugin " + name, this.name);
+
         let handler, plugin;
 
         try {
@@ -1139,6 +1145,10 @@ const Device = GObject.registerClass({
         }
     }
 
+    getPlugin(name) {
+        return this._plugins.get(name);
+    }
+    
     destroy() {
         // Drop the default contacts store if we were using it
         if (this._contacts !== undefined)
