@@ -62,7 +62,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
       <default>{}</default>
     </key>
     <key name="menu-actions" type="as">
-      <default>["sms", "ring", "mount", "commands", "share", "keyboard"]</default>
+      <default>["sms", "ring", "mount", "commands", "share", "keyboard", "openPhotos"]</default>
     </key>
     <key name="name" type="s">
       <default>""</default>
@@ -154,6 +154,18 @@ SPDX-License-Identifier: GPL-2.0-or-later
   <schema id="org.gnome.Shell.Extensions.GSConnect.Plugin.SFTP">
     <key name="automount" type="b">
       <default>true</default>
+    </key>
+    <key name="delete-photo-enabled" type="b">
+      <default>false</default>
+    </key>
+    <key name="remote-photo-path" type="s">
+      <default>"/sdcard/DCIM/Camera/Photos"</default>
+    </key>
+    <key name="local-photo-path" type="s">
+      <default>""</default>
+    </key>
+    <key name="max-age-in-month" type="i">
+      <default>-1</default>
     </key>
   </schema>
   <schema id="org.gnome.Shell.Extensions.GSConnect.Plugin.Share">
