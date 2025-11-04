@@ -12,7 +12,7 @@
 const { Gio, GLib, Gtk, GObject, GdkPixbuf } = imports.gi;
 
 import Config from '../../config.js';
-import PhotoWindow from '../ui/photo.js';
+import PhotoWindow from '../ui/photos.js';
 
 var FileCache = GObject.registerClass(
 class FileCache extends GObject.Object {
@@ -24,7 +24,7 @@ class FileCache extends GObject.Object {
         // GSettings
         this.settings = new Gio.Settings({
             settings_schema: Config.GSCHEMA.lookup(
-                'org.gnome.Shell.Extensions.GSConnect.Plugin.Photos',
+                'org.gnome.Shell.Extensions.GSConnect.Plugin.SFTP',
                 true
             ),
             path: `/org/gnome/shell/extensions/gsconnect/device/${device.id}/`,

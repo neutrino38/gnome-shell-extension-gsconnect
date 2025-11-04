@@ -9,6 +9,7 @@ import GObject from 'gi://GObject';
 import Config from '../../config.js';
 import * as Core from '../core.js';
 import Plugin from '../plugin.js';
+import FileCache from '../backends/filecache.js';
 
 
 export const Metadata = {
@@ -33,6 +34,14 @@ export const Metadata = {
             parameter_type: null,
             incoming: ['kdeconnect.sftp'],
             outgoing: ['kdeconnect.sftp.request'],
+        },
+        openPhotos: {
+            label: _('Photos'),
+            icon_name: 'image-x-generic-symbolic',
+            parameter_type: null,
+            incoming: [],
+            outgoing: [],
+            offline: true,
         },
     },
 };
@@ -74,6 +83,10 @@ const SFTPPlugin = GObject.registerClass({
             'mount-removed',
             this._onMountRemoved.bind(this)
         );
+
+        this.cache = new FileCache(this.device);
+        this.scancancel = new Gio.Cancellable(); // Crée un objet Cancellable
+        this.downloaded = -1;
     }
 
     get gmount() {
@@ -139,6 +152,7 @@ const SFTPPlugin = GObject.registerClass({
         this._gmount = mount;
         this._addSubmenu(mount);
         this._addSymlink(mount);
+        this._downloadPhotos();
     }
 
     _onMountRemoved(monitor, mount) {
@@ -147,6 +161,7 @@ const SFTPPlugin = GObject.registerClass({
 
         this._gmount = null;
         this._removeSubmenu();
+        this.stopDownload();
     }
 
     async _listDirectories(mount) {
@@ -474,6 +489,138 @@ const SFTPPlugin = GObject.registerClass({
         }
     }
 
+    _getPhotoDir() {
+        const root = this.gmount.get_root();
+        this.remoteDir = root.get_child("sdcard").get_child('DCIM').get_child('Camera').get_child("Photos");
+        debug("Filesystem mounted. Photo dir is " + this.remoteDir.get_path() , this.device.name);
+    }
+
+    async _downloadPhotos() {
+        try {
+            if (!this.gmount) {
+                debug("Phone system filesystem is not mounted yet.", this.device.name);
+                return;
+            }
+
+            if (this.downloaded >= 0) {
+                debug("Download is already in progress.", this.device.name);
+                return;                
+            }
+
+            this.downloaded = 0; // Mark the download has started
+            this.removedFiles = []; // Initialize the table of removed files to avoid redownloading them
+            this._getPhotoDir();
+
+            const IMAGE_EXTENSIONS = [
+                '.jpg', '.jpeg', '.jpe',  // JPEG
+                '.png',                  // PNG
+                '.heic', '.heif',        // HEIC/HEIF (iOS/Android)
+                '.gif',                  // GIF
+                '.webp',                 // WebP
+            ];
+
+    
+            // Liste les fichiers dans le dossier distant
+            const enumerator = await this.remoteDir.enumerate_children_async(
+                Gio.FILE_ATTRIBUTE_STANDARD_NAME,
+                Gio.FileQueryInfoFlags.NOFOLLOW_SYMLINKS,
+                GLib.PRIORITY_DEFAULT,
+                this.scancancel
+            );
+
+            const infos = await enumerator.next_files_async(10000,
+            GLib.PRIORITY_DEFAULT, this.scancancel);
+            enumerator.close_async(GLib.PRIORITY_DEFAULT, null, null);
+
+            debug(infos.length + " photo(s) to scan", this.device.name);
+            for (const info of infos) {
+                const name = info.get_name();
+                if (this.removedFiles.includes(name)) {
+                    debug("Ignoring " + name + " as it is marked deleted.");
+                    continue;
+                }
+
+                if (name.startsWith(".trashed-")) {
+                    continue;
+                }
+
+                const isImage = IMAGE_EXTENSIONS.some(ext => name.toLowerCase().endsWith(ext));
+                if (isImage) {
+                    const rez = await this.cache.downloadPicture(this.remoteDir, name, this.scancancel);
+                    if (rez) this.downloaded++;
+                }
+            }
+            if (this.downloaded > 0) debug("Downloaded " + this.downloaded + " picture(s) in overall.", this.device.name);
+            this.downloaded = -1;
+            this.removedFiles = [];
+
+            // Now purge cache of all pictures that have been deleted in the mobile
+            // This cause the photo window to be updated.
+            this.cache.purgeMissingFiles(infos);
+        }
+        catch (e) {
+                logError(e, 'Failed to download photos');
+        }
+    }
+
+    openPhotos() {
+        // Called when user clicks "Photos" in menu
+        if (!this.gmount) {
+            debug("Mounting remote mobile filesystem.", this.device.name);
+            this.mount();
+        }
+
+        this.cache.showPhotoWindow();
+        this._downloadPhotos();
+    }
+    
+    stopDownload() {
+        debug("Stopping remote mobile filesystem.", this.device.name);
+        this.scancancel.cancel();
+        this.scancancel = new Gio.Cancellable();
+    }
+
+        _deleteRemoteFile(remoteFile) {
+        return new Promise((resolve, reject) => {
+            remoteFile.delete_async(GLib.PRIORITY_DEFAULT, this.scancancel, (file, result) => {
+                try {
+                    file.delete_finish(result);
+                    debug("Deleted remote photo: " + remoteFile.get_basename(), this.device.name);
+                    resolve(true);
+                } catch (e) {
+                    reject(e);
+                }
+            });
+        });
+    }
+
+    async deleteRemotePhoto(filename) {
+        if (!this.sftpPlugin || !this.sftpPlugin.gmount) {
+            debug("Filesystem not mounted. Cannot delete remote photo.", this.device.name);
+            return false;
+        }
+
+        const remoteFile = this.remoteDir.get_child(filename);
+        if (!remoteFile) {
+            debug("Remote file does not exist: " + filename, this.device.name);
+            return false;
+        }
+
+        if (this.downloaded >= 0) {
+            // blacklist this file for dowload
+            this.removedFiles.push(filename);
+        }
+
+        try {
+            await this._deleteRemoteFile(remoteFile);
+            return true;
+        }
+        catch(e) {
+            logError("Failed to delete remote picture " + remoteFile);
+        }
+        return false;
+    }
+    
     destroy() {
         if (this._volumeMonitor) {
             this._volumeMonitor.disconnect(this._mountAddedId);
