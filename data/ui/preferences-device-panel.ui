@@ -2435,52 +2435,6 @@ SPDX-License-Identifier: GPL-2.0-or-later
                                 </accessibility>
                               </object>
                             </child>
-                            <child>
-                              <object class="GtkListBoxRow" id="packet-logging-row">
-                                <property name="height-request">56</property>
-                                <property name="visible">True</property>
-                                <property name="can-focus">True</property>
-                                <property name="selectable">False</property>
-                                <child>
-                                  <!-- n-columns=2 n-rows=1 -->
-                                  <object class="GtkGrid">
-                                    <property name="visible">True</property>
-                                    <property name="can-focus">False</property>
-                                    <property name="margin-start">12</property>
-                                    <property name="margin-end">12</property>
-                                    <property name="column-spacing">12</property>
-                                    <child>
-                                      <object class="GtkLabel" id="packet-logging-label">
-                                        <property name="visible">True</property>
-                                        <property name="can-focus">False</property>
-                                        <property name="halign">start</property>
-                                        <property name="valign">center</property>
-                                        <property name="hexpand">True</property>
-                                        <property name="vexpand">True</property>
-                                        <property name="label" translatable="yes">Log exchanges</property>
-                                      </object>
-                                      <packing>
-                                        <property name="left-attach">0</property>
-                                        <property name="top-attach">0</property>
-                                      </packing>
-                                    </child>
-                                    <child>
-                                      <object class="GtkSwitch" id="debug-packets">
-                                        <property name="visible">True</property>
-                                        <property name="can-focus">True</property>
-                                        <property name="halign">end</property>
-                                        <property name="valign">center</property>
-                                        <property name="action-name">settings.debug-packets</property>
-                                      </object>
-                                      <packing>
-                                        <property name="left-attach">1</property>
-                                        <property name="top-attach">0</property>
-                                      </packing>
-                                    </child>
-                                  </object>
-                                </child>
-                              </object>
-                            </child>
                             <accessibility>
                               <relation type="labelled-by" target="experimental-label"/>
                             </accessibility>
