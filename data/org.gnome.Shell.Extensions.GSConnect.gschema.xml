@@ -155,6 +155,9 @@ SPDX-License-Identifier: GPL-2.0-or-later
     <key name="automount" type="b">
       <default>true</default>
     </key>
+    <key name="photo-enabled" type="b">
+      <default>true</default>
+    </key>
     <key name="delete-photo-enabled" type="b">
       <default>false</default>
     </key>
