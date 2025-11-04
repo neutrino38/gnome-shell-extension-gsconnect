@@ -1,55 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
+<!-- Generated with glade 3.40.0 -->
 <!--
 SPDX-FileCopyrightText: GSConnect Developers https://github.com/GSConnect
 
 SPDX-License-Identifier: GPL-2.0-or-later
 -->
-
 <interface domain="org.gnome.Shell.Extensions.GSConnect">
   <requires lib="gtk+" version="3.24"/>
   <object class="GtkAdjustment" id="battery-custom-adjustment">
-    <property name="value">80</property>
+    <property name="lower">1</property>
     <property name="upper">99</property>
-    <property name="lower">01</property>
-    <property name="step_increment">1</property>
-    <property name="page_increment">5</property>
+    <property name="value">80</property>
+    <property name="step-increment">1</property>
+    <property name="page-increment">5</property>
   </object>
+  <!-- n-columns=3 n-rows=2 -->
   <template class="GSConnectPreferencesDevicePanel" parent="GtkGrid">
     <property name="visible">True</property>
-    <property name="can_focus">False</property>
+    <property name="can-focus">False</property>
     <child>
       <object class="GtkStack" id="stack">
         <property name="visible">True</property>
-        <property name="can_focus">False</property>
+        <property name="can-focus">False</property>
         <property name="hexpand">True</property>
         <property name="vexpand">True</property>
-        <property name="transition_type">crossfade</property>
+        <property name="transition-type">crossfade</property>
         <child>
           <object class="GtkScrolledWindow" id="sharing-page">
             <property name="visible">True</property>
-            <property name="can_focus">True</property>
-            <property name="hscrollbar_policy">never</property>
+            <property name="can-focus">True</property>
+            <property name="hscrollbar-policy">never</property>
             <child>
               <object class="GtkViewport">
                 <property name="visible">True</property>
-                <property name="can_focus">False</property>
-                <property name="shadow_type">none</property>
+                <property name="can-focus">False</property>
+                <property name="shadow-type">none</property>
                 <child>
                   <object class="GtkBox">
                     <property name="visible">True</property>
-                    <property name="can_focus">False</property>
-                    <property name="margin_start">48</property>
-                    <property name="margin_end">48</property>
-                    <property name="margin_top">32</property>
-                    <property name="margin_bottom">32</property>
+                    <property name="can-focus">False</property>
+                    <property name="margin-start">48</property>
+                    <property name="margin-end">48</property>
+                    <property name="margin-top">32</property>
+                    <property name="margin-bottom">32</property>
                     <property name="orientation">vertical</property>
                     <child>
                       <object class="GtkLabel" id="desktop-list-label">
                         <property name="visible">True</property>
-                        <property name="can_focus">False</property>
+                        <property name="can-focus">False</property>
                         <property name="halign">start</property>
-                        <property name="margin_bottom">12</property>
+                        <property name="margin-bottom">12</property>
                         <property name="label" translatable="yes">Desktop</property>
                         <attributes>
                           <attribute name="weight" value="bold"/>
@@ -67,34 +67,35 @@ SPDX-License-Identifier: GPL-2.0-or-later
                     <child>
                       <object class="GtkFrame">
                         <property name="visible">True</property>
-                        <property name="can_focus">False</property>
-                        <property name="margin_bottom">32</property>
-                        <property name="label_xalign">0</property>
+                        <property name="can-focus">False</property>
+                        <property name="margin-bottom">32</property>
+                        <property name="label-xalign">0</property>
                         <child>
                           <object class="GtkListBox" id="desktop-list">
                             <property name="visible">True</property>
-                            <property name="can_focus">False</property>
+                            <property name="can-focus">False</property>
                             <property name="hexpand">True</property>
-                            <property name="selection_mode">none</property>
-                            <signal name="row-activated" handler="_onToggleRowActivated" swapped="no"/>
+                            <property name="selection-mode">none</property>
                             <signal name="keynav-failed" handler="_onKeynavFailed" swapped="no"/>
+                            <signal name="row-activated" handler="_onToggleRowActivated" swapped="no"/>
                             <child>
                               <object class="GtkListBoxRow" id="clipboard">
-                                <property name="height_request">56</property>
+                                <property name="height-request">56</property>
                                 <property name="visible">True</property>
-                                <property name="can_focus">True</property>
+                                <property name="can-focus">True</property>
                                 <property name="selectable">False</property>
                                 <child>
+                                  <!-- n-columns=2 n-rows=1 -->
                                   <object class="GtkGrid">
                                     <property name="visible">True</property>
-                                    <property name="can_focus">False</property>
-                                    <property name="margin_start">12</property>
-                                    <property name="margin_end">12</property>
-                                    <property name="column_spacing">12</property>
+                                    <property name="can-focus">False</property>
+                                    <property name="margin-start">12</property>
+                                    <property name="margin-end">12</property>
+                                    <property name="column-spacing">12</property>
                                     <child>
                                       <object class="GtkLabel" id="clipboard-sync-label">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">False</property>
+                                        <property name="can-focus">False</property>
                                         <property name="halign">start</property>
                                         <property name="valign">center</property>
                                         <property name="hexpand">True</property>
@@ -106,24 +107,23 @@ SPDX-License-Identifier: GPL-2.0-or-later
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">0</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">0</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                     <child>
                                       <object class="GtkMenuButton" id="clipboard-sync">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">True</property>
-                                        <property name="receives_default">True</property>
+                                        <property name="can-focus">True</property>
+                                        <property name="receives-default">True</property>
                                         <property name="halign">end</property>
                                         <property name="valign">center</property>
                                         <property name="relief">none</property>
-                                        <property name="menu_model">clipboard-sync-menu</property>
                                         <child>
                                           <object class="GtkImage">
                                             <property name="visible">True</property>
-                                            <property name="can_focus">False</property>
-                                            <property name="icon_name">network-transmit-receive-symbolic</property>
+                                            <property name="can-focus">False</property>
+                                            <property name="icon-name">network-transmit-receive-symbolic</property>
                                           </object>
                                         </child>
                                         <accessibility>
@@ -132,8 +132,8 @@ SPDX-License-Identifier: GPL-2.0-or-later
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">1</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">1</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                   </object>
@@ -146,21 +146,22 @@ SPDX-License-Identifier: GPL-2.0-or-later
                             </child>
                             <child>
                               <object class="GtkListBoxRow" id="mpris">
-                                <property name="height_request">56</property>
+                                <property name="height-request">56</property>
                                 <property name="visible">True</property>
-                                <property name="can_focus">True</property>
+                                <property name="can-focus">True</property>
                                 <property name="selectable">False</property>
                                 <child>
+                                  <!-- n-columns=2 n-rows=1 -->
                                   <object class="GtkGrid">
                                     <property name="visible">True</property>
-                                    <property name="can_focus">False</property>
-                                    <property name="margin_start">12</property>
-                                    <property name="margin_end">12</property>
-                                    <property name="column_spacing">12</property>
+                                    <property name="can-focus">False</property>
+                                    <property name="margin-start">12</property>
+                                    <property name="margin-end">12</property>
+                                    <property name="column-spacing">12</property>
                                     <child>
                                       <object class="GtkLabel" id="share-mpris-label">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">False</property>
+                                        <property name="can-focus">False</property>
                                         <property name="halign">start</property>
                                         <property name="valign">center</property>
                                         <property name="hexpand">True</property>
@@ -172,25 +173,25 @@ SPDX-License-Identifier: GPL-2.0-or-later
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">0</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">0</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                     <child>
                                       <object class="GtkSwitch" id="share-mpris">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">True</property>
+                                        <property name="can-focus">True</property>
                                         <property name="halign">end</property>
                                         <property name="valign">center</property>
-                                        <property name="action_name">settings.share-players</property>
+                                        <property name="action-name">settings.share-players</property>
                                         <accessibility>
                                           <relation type="controlled-by" target="mpris"/>
                                           <relation type="labelled-by" target="share-mpris-label"/>
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">1</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">1</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                   </object>
@@ -203,21 +204,22 @@ SPDX-License-Identifier: GPL-2.0-or-later
                             </child>
                             <child>
                               <object class="GtkListBoxRow" id="mousepad">
-                                <property name="height_request">56</property>
+                                <property name="height-request">56</property>
                                 <property name="visible">True</property>
-                                <property name="can_focus">True</property>
+                                <property name="can-focus">True</property>
                                 <property name="selectable">False</property>
                                 <child>
+                                  <!-- n-columns=2 n-rows=1 -->
                                   <object class="GtkGrid">
                                     <property name="visible">True</property>
-                                    <property name="can_focus">False</property>
-                                    <property name="margin_start">12</property>
-                                    <property name="margin_end">12</property>
-                                    <property name="column_spacing">12</property>
+                                    <property name="can-focus">False</property>
+                                    <property name="margin-start">12</property>
+                                    <property name="margin-end">12</property>
+                                    <property name="column-spacing">12</property>
                                     <child>
                                       <object class="GtkLabel" id="share-mousepad-label">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">False</property>
+                                        <property name="can-focus">False</property>
                                         <property name="halign">start</property>
                                         <property name="valign">center</property>
                                         <property name="hexpand">True</property>
@@ -229,25 +231,25 @@ SPDX-License-Identifier: GPL-2.0-or-later
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">0</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">0</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                     <child>
                                       <object class="GtkSwitch" id="share-mousepad">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">True</property>
+                                        <property name="can-focus">True</property>
                                         <property name="halign">end</property>
                                         <property name="valign">center</property>
-                                        <property name="action_name">settings.share-control</property>
+                                        <property name="action-name">settings.share-control</property>
                                         <accessibility>
                                           <relation type="controlled-by" target="mousepad"/>
                                           <relation type="labelled-by" target="share-mousepad-label"/>
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">1</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">1</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                   </object>
@@ -260,21 +262,22 @@ SPDX-License-Identifier: GPL-2.0-or-later
                             </child>
                             <child>
                               <object class="GtkListBoxRow" id="systemvolume">
-                                <property name="height_request">56</property>
+                                <property name="height-request">56</property>
                                 <property name="visible">True</property>
-                                <property name="can_focus">True</property>
+                                <property name="can-focus">True</property>
                                 <property name="selectable">False</property>
                                 <child>
+                                  <!-- n-columns=2 n-rows=1 -->
                                   <object class="GtkGrid">
                                     <property name="visible">True</property>
-                                    <property name="can_focus">False</property>
-                                    <property name="margin_start">12</property>
-                                    <property name="margin_end">12</property>
-                                    <property name="column_spacing">12</property>
+                                    <property name="can-focus">False</property>
+                                    <property name="margin-start">12</property>
+                                    <property name="margin-end">12</property>
+                                    <property name="column-spacing">12</property>
                                     <child>
                                       <object class="GtkLabel" id="share-systemvolume-label">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">False</property>
+                                        <property name="can-focus">False</property>
                                         <property name="halign">start</property>
                                         <property name="valign">center</property>
                                         <property name="hexpand">True</property>
@@ -286,25 +289,25 @@ SPDX-License-Identifier: GPL-2.0-or-later
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">0</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">0</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                     <child>
                                       <object class="GtkSwitch" id="share-systemvolume">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">True</property>
+                                        <property name="can-focus">True</property>
                                         <property name="halign">end</property>
                                         <property name="valign">center</property>
-                                        <property name="action_name">settings.share-sinks</property>
+                                        <property name="action-name">settings.share-sinks</property>
                                         <accessibility>
                                           <relation type="controlled-by" target="systemvolume"/>
                                           <relation type="labelled-by" target="share-systemvolume-label"/>
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">1</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">1</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                   </object>
@@ -327,13 +330,12 @@ SPDX-License-Identifier: GPL-2.0-or-later
                         <property name="position">1</property>
                       </packing>
                     </child>
-                    <!-- SHARING FILES SECTION -->
                     <child>
                       <object class="GtkLabel" id="share-list-label">
                         <property name="visible">True</property>
-                        <property name="can_focus">False</property>
+                        <property name="can-focus">False</property>
                         <property name="halign">start</property>
-                        <property name="margin_bottom">12</property>
+                        <property name="margin-bottom">12</property>
                         <property name="label" translatable="yes">Files</property>
                         <attributes>
                           <attribute name="weight" value="bold"/>
@@ -349,40 +351,42 @@ SPDX-License-Identifier: GPL-2.0-or-later
                       </packing>
                     </child>
                     <child>
+                      <!-- n-columns=1 n-rows=1 -->
                       <object class="GtkGrid" id="share">
                         <property name="visible">True</property>
-                        <property name="can_focus">False</property>
+                        <property name="can-focus">False</property>
                         <property name="margin-bottom">32</property>
                         <child>
                           <object class="GtkFrame" id="share-frame">
                             <property name="visible">True</property>
-                            <property name="can_focus">False</property>
-                            <property name="label_xalign">0</property>
+                            <property name="can-focus">False</property>
+                            <property name="label-xalign">0</property>
                             <child>
                               <object class="GtkListBox" id="share-list">
                                 <property name="visible">True</property>
-                                <property name="can_focus">False</property>
+                                <property name="can-focus">False</property>
                                 <property name="hexpand">True</property>
-                                <property name="selection_mode">none</property>
-                                <signal name="row-activated" handler="_onToggleRowActivated" swapped="no"/>
+                                <property name="selection-mode">none</property>
                                 <signal name="keynav-failed" handler="_onKeynavFailed" swapped="no"/>
+                                <signal name="row-activated" handler="_onToggleRowActivated" swapped="no"/>
                                 <child>
                                   <object class="GtkListBoxRow" id="share-receive-row">
-                                    <property name="height_request">56</property>
+                                    <property name="height-request">56</property>
                                     <property name="visible">True</property>
-                                    <property name="can_focus">True</property>
+                                    <property name="can-focus">True</property>
                                     <property name="selectable">False</property>
                                     <child>
+                                      <!-- n-columns=2 n-rows=1 -->
                                       <object class="GtkGrid">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">False</property>
-                                        <property name="margin_start">12</property>
-                                        <property name="margin_end">12</property>
-                                        <property name="column_spacing">12</property>
+                                        <property name="can-focus">False</property>
+                                        <property name="margin-start">12</property>
+                                        <property name="margin-end">12</property>
+                                        <property name="column-spacing">12</property>
                                         <child>
                                           <object class="GtkLabel" id="share-receive-label">
                                             <property name="visible">True</property>
-                                            <property name="can_focus">False</property>
+                                            <property name="can-focus">False</property>
                                             <property name="halign">start</property>
                                             <property name="valign">center</property>
                                             <property name="hexpand">True</property>
@@ -394,25 +398,25 @@ SPDX-License-Identifier: GPL-2.0-or-later
                                             </accessibility>
                                           </object>
                                           <packing>
-                                            <property name="left_attach">0</property>
-                                            <property name="top_attach">0</property>
+                                            <property name="left-attach">0</property>
+                                            <property name="top-attach">0</property>
                                           </packing>
                                         </child>
                                         <child>
                                           <object class="GtkSwitch" id="receive-files">
                                             <property name="visible">True</property>
-                                            <property name="can_focus">True</property>
+                                            <property name="can-focus">True</property>
                                             <property name="halign">end</property>
                                             <property name="valign">center</property>
-                                            <property name="action_name">settings.receive-files</property>
+                                            <property name="action-name">settings.receive-files</property>
                                             <accessibility>
                                               <relation type="controlled-by" target="share-receive-row"/>
                                               <relation type="labelled-by" target="share-receive-label"/>
                                             </accessibility>
                                           </object>
                                           <packing>
-                                            <property name="left_attach">1</property>
-                                            <property name="top_attach">0</property>
+                                            <property name="left-attach">1</property>
+                                            <property name="top-attach">0</property>
                                           </packing>
                                         </child>
                                       </object>
@@ -425,45 +429,46 @@ SPDX-License-Identifier: GPL-2.0-or-later
                                 </child>
                                 <child>
                                   <object class="GtkListBoxRow" id="share-directory-row">
-                                    <property name="height_request">56</property>
+                                    <property name="height-request">56</property>
                                     <property name="visible">True</property>
-                                    <property name="can_focus">True</property>
+                                    <property name="sensitive" bind-source="receive-files" bind-property="active" bind-flags="sync-create">False</property>
+                                    <property name="can-focus">True</property>
                                     <property name="activatable">False</property>
                                     <property name="selectable">False</property>
-                                    <property name="sensitive" bind-source="receive-files" bind-property="active" bind-flags="sync-create"/>
                                     <child>
+                                      <!-- n-columns=2 n-rows=1 -->
                                       <object class="GtkGrid">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">False</property>
-                                        <property name="margin_start">12</property>
-                                        <property name="margin_end">12</property>
-                                        <property name="column_spacing">12</property>
+                                        <property name="can-focus">False</property>
+                                        <property name="margin-start">12</property>
+                                        <property name="margin-end">12</property>
+                                        <property name="column-spacing">12</property>
                                         <child>
                                           <object class="GtkLabel" id="receive-directory-label">
                                             <property name="visible">True</property>
-                                            <property name="can_focus">False</property>
+                                            <property name="can-focus">False</property>
                                             <property name="halign">start</property>
                                             <property name="valign">center</property>
                                             <property name="vexpand">True</property>
-                                            <property name="xalign">0</property>
                                             <property name="label" translatable="yes">Save files to</property>
+                                            <property name="xalign">0</property>
                                             <accessibility>
                                               <relation type="label-for" target="share-directory-row"/>
                                               <relation type="label-for" target="receive-directory"/>
                                             </accessibility>
                                           </object>
                                           <packing>
-                                            <property name="left_attach">0</property>
-                                            <property name="top_attach">0</property>
+                                            <property name="left-attach">0</property>
+                                            <property name="top-attach">0</property>
                                           </packing>
                                         </child>
                                         <child>
                                           <object class="GtkFileChooserButton" id="receive-directory">
                                             <property name="visible">True</property>
-                                            <property name="can_focus">True</property>
+                                            <property name="can-focus">True</property>
                                             <property name="halign">end</property>
-                                            <property name="hexpand">True</property>
                                             <property name="valign">center</property>
+                                            <property name="hexpand">True</property>
                                             <property name="action">select-folder</property>
                                             <signal name="file-set" handler="_onReceiveDirectorySet" swapped="no"/>
                                             <accessibility>
@@ -471,8 +476,8 @@ SPDX-License-Identifier: GPL-2.0-or-later
                                             </accessibility>
                                           </object>
                                           <packing>
-                                            <property name="left_attach">1</property>
-                                            <property name="top_attach">0</property>
+                                            <property name="left-attach">1</property>
+                                            <property name="top-attach">0</property>
                                           </packing>
                                         </child>
                                       </object>
@@ -489,8 +494,8 @@ SPDX-License-Identifier: GPL-2.0-or-later
                             </child>
                           </object>
                           <packing>
-                            <property name="left_attach">0</property>
-                            <property name="top_attach">0</property>
+                            <property name="left-attach">0</property>
+                            <property name="top-attach">0</property>
                           </packing>
                         </child>
                       </object>
@@ -500,13 +505,12 @@ SPDX-License-Identifier: GPL-2.0-or-later
                         <property name="position">3</property>
                       </packing>
                     </child>
-                    <!-- SHARING LINK SECTION -->
                     <child>
                       <object class="GtkLabel" id="links-list-label">
                         <property name="visible">True</property>
-                        <property name="can_focus">False</property>
+                        <property name="can-focus">False</property>
                         <property name="halign">start</property>
-                        <property name="margin_bottom">12</property>
+                        <property name="margin-bottom">12</property>
                         <property name="label" translatable="yes">Links</property>
                         <attributes>
                           <attribute name="weight" value="bold"/>
@@ -522,39 +526,41 @@ SPDX-License-Identifier: GPL-2.0-or-later
                       </packing>
                     </child>
                     <child>
+                      <!-- n-columns=1 n-rows=1 -->
                       <object class="GtkGrid" id="links">
                         <property name="visible">True</property>
-                        <property name="can_focus">False</property>
+                        <property name="can-focus">False</property>
                         <child>
                           <object class="GtkFrame" id="links-frame">
                             <property name="visible">True</property>
-                            <property name="can_focus">False</property>
-                            <property name="label_xalign">0</property>
+                            <property name="can-focus">False</property>
+                            <property name="label-xalign">0</property>
                             <child>
                               <object class="GtkListBox" id="links-list">
                                 <property name="visible">True</property>
-                                <property name="can_focus">False</property>
+                                <property name="can-focus">False</property>
                                 <property name="hexpand">True</property>
-                                <property name="selection_mode">none</property>
-                                <signal name="row-activated" handler="_onToggleRowActivated" swapped="no"/>
+                                <property name="selection-mode">none</property>
                                 <signal name="keynav-failed" handler="_onKeynavFailed" swapped="no"/>
+                                <signal name="row-activated" handler="_onToggleRowActivated" swapped="no"/>
                                 <child>
                                   <object class="GtkListBoxRow" id="links-launch-row">
-                                    <property name="height_request">56</property>
+                                    <property name="height-request">56</property>
                                     <property name="visible">True</property>
-                                    <property name="can_focus">True</property>
+                                    <property name="can-focus">True</property>
                                     <property name="selectable">False</property>
                                     <child>
+                                      <!-- n-columns=2 n-rows=1 -->
                                       <object class="GtkGrid">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">False</property>
-                                        <property name="margin_start">12</property>
-                                        <property name="margin_end">12</property>
-                                        <property name="column_spacing">12</property>
+                                        <property name="can-focus">False</property>
+                                        <property name="margin-start">12</property>
+                                        <property name="margin-end">12</property>
+                                        <property name="column-spacing">12</property>
                                         <child>
                                           <object class="GtkLabel" id="links-launch-label">
                                             <property name="visible">True</property>
-                                            <property name="can_focus">False</property>
+                                            <property name="can-focus">False</property>
                                             <property name="halign">start</property>
                                             <property name="valign">center</property>
                                             <property name="hexpand">True</property>
@@ -566,25 +572,25 @@ SPDX-License-Identifier: GPL-2.0-or-later
                                             </accessibility>
                                           </object>
                                           <packing>
-                                            <property name="left_attach">0</property>
-                                            <property name="top_attach">0</property>
+                                            <property name="left-attach">0</property>
+                                            <property name="top-attach">0</property>
                                           </packing>
                                         </child>
                                         <child>
                                           <object class="GtkSwitch" id="launch-urls">
                                             <property name="visible">True</property>
-                                            <property name="can_focus">True</property>
+                                            <property name="can-focus">True</property>
                                             <property name="halign">end</property>
                                             <property name="valign">center</property>
-                                            <property name="action_name">settings.launch-urls</property>
+                                            <property name="action-name">settings.launch-urls</property>
                                             <accessibility>
                                               <relation type="controlled-by" target="links-launch-row"/>
                                               <relation type="labelled-by" target="links-launch-label"/>
                                             </accessibility>
                                           </object>
                                           <packing>
-                                            <property name="left_attach">1</property>
-                                            <property name="top_attach">0</property>
+                                            <property name="left-attach">1</property>
+                                            <property name="top-attach">0</property>
                                           </packing>
                                         </child>
                                       </object>
@@ -602,8 +608,8 @@ SPDX-License-Identifier: GPL-2.0-or-later
                             </child>
                           </object>
                           <packing>
-                            <property name="left_attach">0</property>
-                            <property name="top_attach">0</property>
+                            <property name="left-attach">0</property>
+                            <property name="top-attach">0</property>
                           </packing>
                         </child>
                       </object>
@@ -621,36 +627,34 @@ SPDX-License-Identifier: GPL-2.0-or-later
           <packing>
             <property name="name">sharing</property>
             <property name="title" translatable="yes">Sharing</property>
-            <property name="icon_name">emblem-shared-symbolic</property>
-            <property name="position">1</property>
+            <property name="icon-name">emblem-shared-symbolic</property>
           </packing>
         </child>
-        <!-- BATTERY PAGE -->
         <child>
           <object class="GtkScrolledWindow" id="battery-page">
             <property name="visible">True</property>
-            <property name="can_focus">True</property>
-            <property name="hscrollbar_policy">never</property>
+            <property name="can-focus">True</property>
+            <property name="hscrollbar-policy">never</property>
             <child>
               <object class="GtkViewport">
                 <property name="visible">True</property>
-                <property name="can_focus">False</property>
-                <property name="shadow_type">none</property>
+                <property name="can-focus">False</property>
+                <property name="shadow-type">none</property>
                 <child>
                   <object class="GtkBox">
                     <property name="visible">True</property>
-                    <property name="can_focus">False</property>
-                    <property name="margin_start">48</property>
-                    <property name="margin_end">48</property>
-                    <property name="margin_top">32</property>
-                    <property name="margin_bottom">32</property>
+                    <property name="can-focus">False</property>
+                    <property name="margin-start">48</property>
+                    <property name="margin-end">48</property>
+                    <property name="margin-top">32</property>
+                    <property name="margin-bottom">32</property>
                     <property name="orientation">vertical</property>
                     <child>
                       <object class="GtkLabel" id="battery-device-label">
                         <property name="visible">True</property>
-                        <property name="can_focus">False</property>
+                        <property name="can-focus">False</property>
                         <property name="halign">start</property>
-                        <property name="margin_bottom">12</property>
+                        <property name="margin-bottom">12</property>
                         <property name="hexpand">True</property>
                         <property name="label" translatable="yes">Device Battery</property>
                         <attributes>
@@ -669,36 +673,37 @@ SPDX-License-Identifier: GPL-2.0-or-later
                     <child>
                       <object class="GtkFrame" id="battery-device">
                         <property name="visible">True</property>
-                        <property name="can_focus">True</property>
-                        <property name="margin_bottom">32</property>
-                        <property name="label_xalign">0</property>
+                        <property name="can-focus">True</property>
+                        <property name="margin-bottom">32</property>
+                        <property name="label-xalign">0</property>
                         <child>
                           <object class="GtkListBox" id="battery-device-list">
                             <property name="visible">True</property>
-                            <property name="can_focus">False</property>
+                            <property name="can-focus">False</property>
                             <property name="hexpand">True</property>
-                            <property name="selection_mode">none</property>
+                            <property name="selection-mode">none</property>
                             <signal name="keynav-failed" handler="_onKeynavFailed" swapped="no"/>
                             <child>
                               <object class="GtkListBoxRow" id="battery-low-notification-row">
-                                <property name="height_request">56</property>
+                                <property name="height-request">56</property>
                                 <property name="visible">True</property>
-                                <property name="can_focus">True</property>
-                                <property name="action_name">settings.low-battery-notification</property>
+                                <property name="can-focus">True</property>
+                                <property name="action-name">settings.low-battery-notification</property>
                                 <property name="selectable">False</property>
                                 <child>
+                                  <!-- n-columns=2 n-rows=1 -->
                                   <object class="GtkGrid">
                                     <property name="visible">True</property>
-                                    <property name="can_focus">False</property>
-                                    <property name="margin_start">12</property>
-                                    <property name="margin_end">12</property>
+                                    <property name="can-focus">False</property>
+                                    <property name="margin-start">12</property>
+                                    <property name="margin-end">12</property>
                                     <property name="hexpand">True</property>
                                     <property name="vexpand">True</property>
-                                    <property name="column_spacing">12</property>
+                                    <property name="column-spacing">12</property>
                                     <child>
                                       <object class="GtkLabel" id="battery-low-notification-label">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">False</property>
+                                        <property name="can-focus">False</property>
                                         <property name="halign">start</property>
                                         <property name="valign">center</property>
                                         <property name="hexpand">True</property>
@@ -710,24 +715,24 @@ SPDX-License-Identifier: GPL-2.0-or-later
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">0</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">0</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                     <child>
                                       <object class="GtkSwitch" id="battery-low-notification">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">True</property>
+                                        <property name="can-focus">True</property>
                                         <property name="valign">center</property>
-                                        <property name="action_name">settings.low-battery-notification</property>
+                                        <property name="action-name">settings.low-battery-notification</property>
                                         <accessibility>
                                           <relation type="controlled-by" target="battery-low-notification-row"/>
                                           <relation type="labelled-by" target="battery-low-notification-label"/>
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">1</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">1</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                   </object>
@@ -740,24 +745,24 @@ SPDX-License-Identifier: GPL-2.0-or-later
                             </child>
                             <child>
                               <object class="GtkListBoxRow" id="battery-custom-notification-row">
-                                <property name="height_request">56</property>
+                                <property name="height-request">56</property>
                                 <property name="visible">True</property>
-                                <property name="can_focus">True</property>
-                                <property name="activatable">True</property>
-                                <property name="action_name">settings.custom-battery-notification</property>
+                                <property name="can-focus">True</property>
+                                <property name="action-name">settings.custom-battery-notification</property>
                                 <child>
+                                  <!-- n-columns=3 n-rows=1 -->
                                   <object class="GtkGrid">
                                     <property name="visible">True</property>
-                                    <property name="can_focus">True</property>
-                                    <property name="margin_start">12</property>
-                                    <property name="margin_end">12</property>
+                                    <property name="can-focus">True</property>
+                                    <property name="margin-start">12</property>
+                                    <property name="margin-end">12</property>
                                     <property name="hexpand">True</property>
                                     <property name="vexpand">True</property>
-                                    <property name="column_spacing">12</property>
+                                    <property name="column-spacing">12</property>
                                     <child>
                                       <object class="GtkLabel" id="battery-custom-notification-label">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">True</property>
+                                        <property name="can-focus">True</property>
                                         <property name="halign">start</property>
                                         <property name="valign">center</property>
                                         <property name="hexpand">True</property>
@@ -770,44 +775,44 @@ SPDX-License-Identifier: GPL-2.0-or-later
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">0</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">0</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                     <child>
                                       <object class="GtkSwitch" id="battery-custom-notification">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">True</property>
+                                        <property name="can-focus">True</property>
                                         <property name="valign">center</property>
-                                        <property name="action_name">settings.custom-battery-notification</property>
+                                        <property name="action-name">settings.custom-battery-notification</property>
                                         <accessibility>
                                           <relation type="controlled-by" target="battery-custom-notification-row"/>
                                           <relation type="labelled-by" target="battery-custom-notification-label"/>
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">2</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">2</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                     <child>
                                       <object class="GtkSpinButton" id="battery-custom-notification-value">
                                         <property name="visible">True</property>
-                                        <property name="value">80</property>
-                                        <property name="can_focus">False</property>
-                                        <property name="max_length">2</property>
-                                        <property name="activates_default">True</property>
-                                        <property name="width_chars">2</property>
+                                        <property name="can-focus">False</property>
+                                        <property name="max-length">2</property>
+                                        <property name="activates-default">True</property>
+                                        <property name="width-chars">2</property>
                                         <property name="adjustment">battery-custom-adjustment</property>
-                                        <signal name="output" handler="_setCustomChargeLevel" swapped="no"></signal>
+                                        <property name="value">80</property>
+                                        <signal name="output" handler="_setCustomChargeLevel" swapped="no"/>
                                         <accessibility>
                                           <relation type="controlled-by" target="battery-custom-notification-row"/>
                                           <relation type="labelled-by" target="battery-custom-notification-label"/>
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">1</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">1</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                   </object>
@@ -820,24 +825,25 @@ SPDX-License-Identifier: GPL-2.0-or-later
                             </child>
                             <child>
                               <object class="GtkListBoxRow" id="battery-full-notification-row">
-                                <property name="height_request">56</property>
+                                <property name="height-request">56</property>
                                 <property name="visible">True</property>
-                                <property name="can_focus">True</property>
-                                <property name="action_name">settings.full-battery-notification</property>
+                                <property name="can-focus">True</property>
+                                <property name="action-name">settings.full-battery-notification</property>
                                 <property name="selectable">False</property>
                                 <child>
+                                  <!-- n-columns=2 n-rows=1 -->
                                   <object class="GtkGrid">
                                     <property name="visible">True</property>
-                                    <property name="can_focus">False</property>
-                                    <property name="margin_start">12</property>
-                                    <property name="margin_end">12</property>
+                                    <property name="can-focus">False</property>
+                                    <property name="margin-start">12</property>
+                                    <property name="margin-end">12</property>
                                     <property name="hexpand">True</property>
                                     <property name="vexpand">True</property>
-                                    <property name="column_spacing">12</property>
+                                    <property name="column-spacing">12</property>
                                     <child>
                                       <object class="GtkLabel" id="battery-full-notification-label">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">False</property>
+                                        <property name="can-focus">False</property>
                                         <property name="halign">start</property>
                                         <property name="valign">center</property>
                                         <property name="hexpand">True</property>
@@ -849,24 +855,24 @@ SPDX-License-Identifier: GPL-2.0-or-later
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">0</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">0</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                     <child>
                                       <object class="GtkSwitch" id="battery-full-notification">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">True</property>
+                                        <property name="can-focus">True</property>
                                         <property name="valign">center</property>
-                                        <property name="action_name">settings.full-battery-notification</property>
+                                        <property name="action-name">settings.full-battery-notification</property>
                                         <accessibility>
                                           <relation type="controlled-by" target="battery-full-notification-row"/>
                                           <relation type="labelled-by" target="battery-full-notification-label"/>
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">1</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">1</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                   </object>
@@ -892,9 +898,9 @@ SPDX-License-Identifier: GPL-2.0-or-later
                     <child>
                       <object class="GtkLabel" id="battery-system-label">
                         <property name="visible">True</property>
-                        <property name="can_focus">False</property>
+                        <property name="can-focus">False</property>
                         <property name="halign">start</property>
-                        <property name="margin_bottom">12</property>
+                        <property name="margin-bottom">12</property>
                         <property name="hexpand">True</property>
                         <property name="label" translatable="yes">System Battery</property>
                         <attributes>
@@ -913,34 +919,35 @@ SPDX-License-Identifier: GPL-2.0-or-later
                     <child>
                       <object class="GtkFrame" id="battery-system">
                         <property name="visible">True</property>
-                        <property name="can_focus">False</property>
-                        <property name="margin_bottom">32</property>
-                        <property name="label_xalign">0</property>
+                        <property name="can-focus">False</property>
+                        <property name="margin-bottom">32</property>
+                        <property name="label-xalign">0</property>
                         <child>
                           <object class="GtkListBox" id="battery-system-list">
                             <property name="visible">True</property>
-                            <property name="can_focus">False</property>
+                            <property name="can-focus">False</property>
                             <property name="hexpand">True</property>
-                            <property name="selection_mode">none</property>
+                            <property name="selection-mode">none</property>
                             <child>
                               <object class="GtkListBoxRow" id="share-battery-row">
-                                <property name="height_request">56</property>
+                                <property name="height-request">56</property>
                                 <property name="visible">True</property>
-                                <property name="can_focus">True</property>
-                                <property name="action_name">settings.send-statistics</property>
+                                <property name="can-focus">True</property>
+                                <property name="action-name">settings.send-statistics</property>
                                 <child>
+                                  <!-- n-columns=2 n-rows=1 -->
                                   <object class="GtkGrid">
                                     <property name="visible">True</property>
-                                    <property name="can_focus">False</property>
-                                    <property name="margin_start">12</property>
-                                    <property name="margin_end">12</property>
+                                    <property name="can-focus">False</property>
+                                    <property name="margin-start">12</property>
+                                    <property name="margin-end">12</property>
                                     <property name="hexpand">True</property>
                                     <property name="vexpand">True</property>
-                                    <property name="column_spacing">12</property>
+                                    <property name="column-spacing">12</property>
                                     <child>
                                       <object class="GtkLabel" id="share-battery-label">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">False</property>
+                                        <property name="can-focus">False</property>
                                         <property name="halign">start</property>
                                         <property name="valign">center</property>
                                         <property name="hexpand">True</property>
@@ -951,25 +958,25 @@ SPDX-License-Identifier: GPL-2.0-or-later
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">0</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">0</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                     <child>
                                       <object class="GtkSwitch" id="share-battery">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">True</property>
+                                        <property name="can-focus">True</property>
                                         <property name="halign">end</property>
                                         <property name="valign">center</property>
-                                        <property name="action_name">settings.send-statistics</property>
+                                        <property name="action-name">settings.send-statistics</property>
                                         <accessibility>
                                           <relation type="controlled-by" target="share-battery-row"/>
                                           <relation type="labelled-by" target="share-battery-label"/>
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">1</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">1</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                   </object>
@@ -1000,35 +1007,35 @@ SPDX-License-Identifier: GPL-2.0-or-later
           <packing>
             <property name="name">battery</property>
             <property name="title" translatable="yes">Battery</property>
-            <property name="icon_name">battery-symbolic</property>
-            <property name="position">2</property>
+            <property name="icon-name">battery-symbolic</property>
+            <property name="position">1</property>
           </packing>
         </child>
         <child>
           <object class="GtkScrolledWindow" id="runcommand-page">
             <property name="visible">True</property>
-            <property name="can_focus">True</property>
-            <property name="hscrollbar_policy">never</property>
+            <property name="can-focus">True</property>
+            <property name="hscrollbar-policy">never</property>
             <child>
               <object class="GtkViewport">
                 <property name="visible">True</property>
-                <property name="can_focus">False</property>
-                <property name="shadow_type">none</property>
+                <property name="can-focus">False</property>
+                <property name="shadow-type">none</property>
                 <child>
                   <object class="GtkBox">
                     <property name="visible">True</property>
-                    <property name="can_focus">False</property>
-                    <property name="margin_start">48</property>
-                    <property name="margin_end">48</property>
-                    <property name="margin_top">32</property>
-                    <property name="margin_bottom">32</property>
+                    <property name="can-focus">False</property>
+                    <property name="margin-start">48</property>
+                    <property name="margin-end">48</property>
+                    <property name="margin-top">32</property>
+                    <property name="margin-bottom">32</property>
                     <property name="orientation">vertical</property>
                     <child>
                       <object class="GtkLabel" id="command-list-label">
                         <property name="visible">True</property>
-                        <property name="can_focus">False</property>
+                        <property name="can-focus">False</property>
                         <property name="halign">start</property>
-                        <property name="margin_bottom">12</property>
+                        <property name="margin-bottom">12</property>
                         <property name="label" translatable="yes">Commands</property>
                         <attributes>
                           <attribute name="weight" value="bold"/>
@@ -1046,24 +1053,23 @@ SPDX-License-Identifier: GPL-2.0-or-later
                     <child>
                       <object class="GtkFrame">
                         <property name="visible">True</property>
-                        <property name="can_focus">False</property>
-                        <property name="label_xalign">0</property>
+                        <property name="can-focus">False</property>
+                        <property name="label-xalign">0</property>
                         <child>
                           <object class="GtkListBox" id="command-list">
                             <property name="visible">True</property>
-                            <property name="can_focus">False</property>
+                            <property name="can-focus">False</property>
                             <property name="hexpand">True</property>
-                            <property name="activate_on_single_click">True</property>
                             <signal name="row-activated" handler="_onEditCommand" swapped="no"/>
                             <child type="placeholder">
                               <object class="GtkImage">
                                 <property name="visible">True</property>
-                                <property name="can_focus">False</property>
+                                <property name="can-focus">False</property>
                                 <property name="halign">center</property>
                                 <property name="valign">center</property>
-                                <property name="margin_top">16</property>
-                                <property name="pixel_size">32</property>
-                                <property name="icon_name">system-run-symbolic</property>
+                                <property name="margin-top">16</property>
+                                <property name="pixel-size">32</property>
+                                <property name="icon-name">system-run-symbolic</property>
                                 <style>
                                   <class name="placeholder-image"/>
                                 </style>
@@ -1071,19 +1077,18 @@ SPDX-License-Identifier: GPL-2.0-or-later
                             </child>
                             <child>
                               <object class="GtkListBoxRow" id="command-add">
-                                <property name="activatable">True</property>
-                                <property name="selectable">False</property>
                                 <property name="visible">True</property>
+                                <property name="can-focus">False</property>
+                                <property name="selectable">False</property>
                                 <child>
                                   <object class="GtkImage">
                                     <property name="visible">True</property>
-                                    <property name="can_focus">False</property>
+                                    <property name="can-focus">False</property>
                                     <property name="halign">center</property>
-                                    <property name="hexpand">True</property>
                                     <property name="valign">center</property>
-                                    <property name="pixel_size">16</property>
-                                    <property name="margin">6</property>
-                                    <property name="icon_name">list-add-symbolic</property>
+                                    <property name="hexpand">True</property>
+                                    <property name="pixel-size">16</property>
+                                    <property name="icon-name">list-add-symbolic</property>
                                   </object>
                                 </child>
                                 <child internal-child="accessible">
@@ -1115,67 +1120,67 @@ SPDX-License-Identifier: GPL-2.0-or-later
           <packing>
             <property name="name">runcommand</property>
             <property name="title" translatable="yes">Commands</property>
-            <property name="icon_name">system-run-symbolic</property>
-            <property name="position">3</property>
+            <property name="icon-name">system-run-symbolic</property>
+            <property name="position">2</property>
           </packing>
         </child>
         <child>
           <object class="GtkScrolledWindow" id="notification-page">
             <property name="visible">True</property>
-            <property name="can_focus">True</property>
-            <property name="hscrollbar_policy">never</property>
+            <property name="can-focus">True</property>
+            <property name="hscrollbar-policy">never</property>
             <child>
               <object class="GtkViewport">
                 <property name="visible">True</property>
-                <property name="can_focus">False</property>
-                <property name="shadow_type">none</property>
+                <property name="can-focus">False</property>
+                <property name="shadow-type">none</property>
                 <child>
                   <object class="GtkBox">
                     <property name="visible">True</property>
-                    <property name="can_focus">False</property>
-                    <property name="margin_start">48</property>
-                    <property name="margin_end">48</property>
-                    <property name="margin_top">32</property>
-                    <property name="margin_bottom">32</property>
+                    <property name="can-focus">False</property>
+                    <property name="margin-start">48</property>
+                    <property name="margin-end">48</property>
+                    <property name="margin-top">32</property>
+                    <property name="margin-bottom">32</property>
                     <property name="orientation">vertical</property>
                     <child>
                       <object class="GtkFrame">
                         <property name="visible">True</property>
-                        <property name="can_focus">False</property>
-                        <property name="margin_bottom">32</property>
-                        <property name="label_xalign">0</property>
+                        <property name="can-focus">False</property>
+                        <property name="margin-bottom">32</property>
+                        <property name="label-xalign">0</property>
                         <child>
                           <object class="GtkListBox" id="notification-list">
                             <property name="visible">True</property>
-                            <property name="can_focus">False</property>
+                            <property name="can-focus">False</property>
                             <property name="hexpand">True</property>
-                            <property name="selection_mode">none</property>
+                            <property name="selection-mode">none</property>
                             <signal name="keynav-failed" handler="_onKeynavFailed" swapped="no"/>
                             <child>
                               <object class="GtkListBoxRow" id="share-notification-row">
-                                <property name="height_request">56</property>
+                                <property name="height-request">56</property>
                                 <property name="visible">True</property>
-                                <property name="can_focus">True</property>
-                                <property name="action_name">settings.send-notifications</property>
+                                <property name="can-focus">True</property>
+                                <property name="action-name">settings.send-notifications</property>
                                 <property name="selectable">False</property>
                                 <child>
+                                  <!-- n-columns=2 n-rows=1 -->
                                   <object class="GtkGrid">
                                     <property name="visible">True</property>
-                                    <property name="can_focus">False</property>
-                                    <property name="margin_start">12</property>
-                                    <property name="margin_end">12</property>
+                                    <property name="can-focus">False</property>
+                                    <property name="margin-start">12</property>
+                                    <property name="margin-end">12</property>
                                     <property name="hexpand">True</property>
                                     <property name="vexpand">True</property>
-                                    <property name="column_spacing">12</property>
+                                    <property name="column-spacing">12</property>
                                     <child>
                                       <object class="GtkLabel" id="share-notification-label">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">False</property>
+                                        <property name="can-focus">False</property>
                                         <property name="halign">start</property>
                                         <property name="valign">center</property>
                                         <property name="hexpand">True</property>
                                         <property name="vexpand">True</property>
-                                        <!-- TRANSLATORS: 'Share' is a verb here; this refers to the action of sharing -->
                                         <property name="label" translatable="yes">Share Notifications</property>
                                         <accessibility>
                                           <relation type="label-for" target="share-notification-row"/>
@@ -1183,24 +1188,24 @@ SPDX-License-Identifier: GPL-2.0-or-later
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">0</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">0</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                     <child>
                                       <object class="GtkSwitch" id="share-notification">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">True</property>
+                                        <property name="can-focus">True</property>
                                         <property name="valign">center</property>
-                                        <property name="action_name">settings.send-notifications</property>
+                                        <property name="action-name">settings.send-notifications</property>
                                         <accessibility>
                                           <relation type="controlled-by" target="share-notification-row"/>
                                           <relation type="labelled-by" target="share-notification-label"/>
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">1</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">1</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                   </object>
@@ -1213,25 +1218,26 @@ SPDX-License-Identifier: GPL-2.0-or-later
                             </child>
                             <child>
                               <object class="GtkListBoxRow" id="share-notification-active-row">
-                                <property name="height_request">56</property>
+                                <property name="height-request">56</property>
                                 <property name="visible">True</property>
-                                <property name="can_focus">True</property>
-                                <property name="action_name">settings.send-active</property>
+                                <property name="sensitive" bind-source="share-notification" bind-property="active" bind-flags="sync-create">False</property>
+                                <property name="can-focus">True</property>
+                                <property name="action-name">settings.send-active</property>
                                 <property name="selectable">False</property>
-                                <property name="sensitive" bind-source="share-notification" bind-property="active" bind-flags="sync-create"/>
                                 <child>
+                                  <!-- n-columns=2 n-rows=1 -->
                                   <object class="GtkGrid">
                                     <property name="visible">True</property>
-                                    <property name="can_focus">False</property>
-                                    <property name="margin_start">12</property>
-                                    <property name="margin_end">12</property>
+                                    <property name="can-focus">False</property>
+                                    <property name="margin-start">12</property>
+                                    <property name="margin-end">12</property>
                                     <property name="hexpand">True</property>
                                     <property name="vexpand">True</property>
-                                    <property name="column_spacing">12</property>
+                                    <property name="column-spacing">12</property>
                                     <child>
                                       <object class="GtkLabel" id="share-notification-active-label">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">False</property>
+                                        <property name="can-focus">False</property>
                                         <property name="halign">start</property>
                                         <property name="valign">center</property>
                                         <property name="hexpand">True</property>
@@ -1243,24 +1249,24 @@ SPDX-License-Identifier: GPL-2.0-or-later
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">0</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">0</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                     <child>
                                       <object class="GtkSwitch" id="share-notification-active">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">True</property>
+                                        <property name="can-focus">True</property>
                                         <property name="valign">center</property>
-                                        <property name="action_name">settings.send-active</property>
+                                        <property name="action-name">settings.send-active</property>
                                         <accessibility>
                                           <relation type="controlled-by" target="share-notification-active-row"/>
                                           <relation type="labelled-by" target="share-notification-active-label"/>
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">1</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">1</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                   </object>
@@ -1283,9 +1289,9 @@ SPDX-License-Identifier: GPL-2.0-or-later
                     <child>
                       <object class="GtkLabel" id="notification-apps-label">
                         <property name="visible">True</property>
-                        <property name="can_focus">False</property>
+                        <property name="can-focus">False</property>
                         <property name="halign">start</property>
-                        <property name="margin_bottom">12</property>
+                        <property name="margin-bottom">12</property>
                         <property name="hexpand">True</property>
                         <property name="label" translatable="yes">Applications</property>
                         <attributes>
@@ -1304,14 +1310,14 @@ SPDX-License-Identifier: GPL-2.0-or-later
                     <child>
                       <object class="GtkFrame">
                         <property name="visible">True</property>
-                        <property name="can_focus">False</property>
-                        <property name="label_xalign">0</property>
+                        <property name="can-focus">False</property>
+                        <property name="label-xalign">0</property>
                         <child>
                           <object class="GtkListBox" id="notification-apps">
                             <property name="visible">True</property>
-                            <property name="can_focus">False</property>
+                            <property name="can-focus">False</property>
                             <property name="hexpand">True</property>
-                            <property name="selection_mode">none</property>
+                            <property name="selection-mode">none</property>
                             <signal name="keynav-failed" handler="_onKeynavFailed" swapped="no"/>
                             <signal name="row-activated" handler="_onSectionRowActivated" swapped="no"/>
                             <accessibility>
@@ -1334,59 +1340,59 @@ SPDX-License-Identifier: GPL-2.0-or-later
           <packing>
             <property name="name">notification</property>
             <property name="title" translatable="yes">Notifications</property>
-            <property name="icon_name">preferences-system-notifications-symbolic</property>
-            <property name="position">4</property>
+            <property name="icon-name">preferences-system-notifications-symbolic</property>
+            <property name="position">3</property>
           </packing>
         </child>
         <child>
           <object class="GtkScrolledWindow" id="telephony-page">
             <property name="visible">True</property>
-            <property name="can_focus">True</property>
-            <property name="hscrollbar_policy">never</property>
+            <property name="can-focus">True</property>
+            <property name="hscrollbar-policy">never</property>
             <child>
               <object class="GtkViewport">
                 <property name="visible">True</property>
-                <property name="can_focus">False</property>
-                <property name="shadow_type">none</property>
+                <property name="can-focus">False</property>
+                <property name="shadow-type">none</property>
                 <child>
                   <object class="GtkBox">
                     <property name="visible">True</property>
-                    <property name="can_focus">False</property>
-                    <property name="margin_start">48</property>
-                    <property name="margin_end">48</property>
-                    <property name="margin_top">32</property>
-                    <property name="margin_bottom">32</property>
+                    <property name="can-focus">False</property>
+                    <property name="margin-start">48</property>
+                    <property name="margin-end">48</property>
+                    <property name="margin-top">32</property>
+                    <property name="margin-bottom">32</property>
                     <property name="orientation">vertical</property>
                     <child>
                       <object class="GtkFrame">
-                        <property name="visible">False</property>
-                        <property name="can_focus">False</property>
-                        <property name="margin_bottom">32</property>
-                        <property name="label_xalign">0</property>
+                        <property name="can-focus">False</property>
+                        <property name="margin-bottom">32</property>
+                        <property name="label-xalign">0</property>
                         <child>
                           <object class="GtkListBox" id="contacts-list">
                             <property name="visible">True</property>
-                            <property name="can_focus">False</property>
+                            <property name="can-focus">False</property>
                             <property name="hexpand">True</property>
-                            <property name="selection_mode">none</property>
+                            <property name="selection-mode">none</property>
                             <child>
                               <object class="GtkListBoxRow" id="contacts-source-row">
-                                <property name="height_request">56</property>
+                                <property name="height-request">56</property>
                                 <property name="visible">True</property>
-                                <property name="can_focus">True</property>
-                                <property name="action_name">settings.contacts-source</property>
+                                <property name="can-focus">True</property>
+                                <property name="action-name">settings.contacts-source</property>
                                 <property name="selectable">False</property>
                                 <child>
+                                  <!-- n-columns=2 n-rows=1 -->
                                   <object class="GtkGrid">
                                     <property name="visible">True</property>
-                                    <property name="can_focus">False</property>
-                                    <property name="margin_start">12</property>
-                                    <property name="margin_end">12</property>
-                                    <property name="column_spacing">12</property>
+                                    <property name="can-focus">False</property>
+                                    <property name="margin-start">12</property>
+                                    <property name="margin-end">12</property>
+                                    <property name="column-spacing">12</property>
                                     <child>
                                       <object class="GtkLabel" id="contacts-source-label">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">False</property>
+                                        <property name="can-focus">False</property>
                                         <property name="halign">start</property>
                                         <property name="valign">center</property>
                                         <property name="hexpand">True</property>
@@ -1398,24 +1404,24 @@ SPDX-License-Identifier: GPL-2.0-or-later
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">0</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">0</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                     <child>
                                       <object class="GtkSwitch" id="contacts-source">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">True</property>
+                                        <property name="can-focus">True</property>
                                         <property name="valign">center</property>
-                                        <property name="action_name">settings.contacts-source</property>
+                                        <property name="action-name">settings.contacts-source</property>
                                         <accessibility>
                                           <relation type="controlled-by" target="contacts-source-row"/>
                                           <relation type="labelled-by" target="contacts-source-label"/>
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">1</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">1</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                   </object>
@@ -1441,9 +1447,9 @@ SPDX-License-Identifier: GPL-2.0-or-later
                     <child>
                       <object class="GtkLabel" id="ringing-list-label">
                         <property name="visible">True</property>
-                        <property name="can_focus">False</property>
+                        <property name="can-focus">False</property>
                         <property name="halign">start</property>
-                        <property name="margin_bottom">12</property>
+                        <property name="margin-bottom">12</property>
                         <property name="label" translatable="yes">Incoming Calls</property>
                         <attributes>
                           <attribute name="weight" value="bold"/>
@@ -1461,34 +1467,35 @@ SPDX-License-Identifier: GPL-2.0-or-later
                     <child>
                       <object class="GtkFrame">
                         <property name="visible">True</property>
-                        <property name="can_focus">False</property>
-                        <property name="margin_bottom">32</property>
-                        <property name="label_xalign">0</property>
+                        <property name="can-focus">False</property>
+                        <property name="margin-bottom">32</property>
+                        <property name="label-xalign">0</property>
                         <child>
                           <object class="GtkListBox" id="ringing-list">
                             <property name="visible">True</property>
-                            <property name="can_focus">False</property>
+                            <property name="can-focus">False</property>
                             <property name="hexpand">True</property>
-                            <property name="selection_mode">none</property>
+                            <property name="selection-mode">none</property>
                             <signal name="keynav-failed" handler="_onKeynavFailed" swapped="no"/>
                             <signal name="row-activated" handler="_onToggleRowActivated" swapped="no"/>
                             <child>
                               <object class="GtkListBoxRow" id="ringing-volume-row">
-                                <property name="height_request">56</property>
+                                <property name="height-request">56</property>
                                 <property name="visible">True</property>
-                                <property name="can_focus">True</property>
+                                <property name="can-focus">True</property>
                                 <property name="selectable">False</property>
                                 <child>
+                                  <!-- n-columns=2 n-rows=1 -->
                                   <object class="GtkGrid">
                                     <property name="visible">True</property>
-                                    <property name="can_focus">False</property>
-                                    <property name="margin_start">12</property>
-                                    <property name="margin_end">12</property>
-                                    <property name="column_spacing">12</property>
+                                    <property name="can-focus">False</property>
+                                    <property name="margin-start">12</property>
+                                    <property name="margin-end">12</property>
+                                    <property name="column-spacing">12</property>
                                     <child>
                                       <object class="GtkLabel" id="ringing-volume-label">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">False</property>
+                                        <property name="can-focus">False</property>
                                         <property name="halign">start</property>
                                         <property name="valign">center</property>
                                         <property name="hexpand">True</property>
@@ -1500,24 +1507,23 @@ SPDX-License-Identifier: GPL-2.0-or-later
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">0</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">0</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                     <child>
                                       <object class="GtkMenuButton" id="ringing-volume">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">True</property>
-                                        <property name="receives_default">True</property>
+                                        <property name="can-focus">True</property>
+                                        <property name="receives-default">True</property>
                                         <property name="halign">end</property>
                                         <property name="valign">center</property>
                                         <property name="relief">none</property>
-                                        <property name="menu_model">ringing-volume-menu</property>
                                         <child>
                                           <object class="GtkImage">
                                             <property name="visible">True</property>
-                                            <property name="can_focus">False</property>
-                                            <property name="icon_name">audio-volume-high-symbolic</property>
+                                            <property name="can-focus">False</property>
+                                            <property name="icon-name">audio-volume-high-symbolic</property>
                                           </object>
                                         </child>
                                         <accessibility>
@@ -1526,8 +1532,8 @@ SPDX-License-Identifier: GPL-2.0-or-later
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">1</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">1</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                   </object>
@@ -1540,21 +1546,22 @@ SPDX-License-Identifier: GPL-2.0-or-later
                             </child>
                             <child>
                               <object class="GtkListBoxRow" id="ringing-pause-row">
-                                <property name="height_request">56</property>
+                                <property name="height-request">56</property>
                                 <property name="visible">True</property>
-                                <property name="can_focus">True</property>
+                                <property name="can-focus">True</property>
                                 <property name="selectable">False</property>
                                 <child>
+                                  <!-- n-columns=2 n-rows=1 -->
                                   <object class="GtkGrid">
                                     <property name="visible">True</property>
-                                    <property name="can_focus">False</property>
-                                    <property name="margin_start">12</property>
-                                    <property name="margin_end">12</property>
-                                    <property name="column_spacing">12</property>
+                                    <property name="can-focus">False</property>
+                                    <property name="margin-start">12</property>
+                                    <property name="margin-end">12</property>
+                                    <property name="column-spacing">12</property>
                                     <child>
                                       <object class="GtkLabel" id="ringing-pause-label">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">False</property>
+                                        <property name="can-focus">False</property>
                                         <property name="halign">start</property>
                                         <property name="valign">center</property>
                                         <property name="hexpand">True</property>
@@ -1566,24 +1573,24 @@ SPDX-License-Identifier: GPL-2.0-or-later
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">0</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">0</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                     <child>
                                       <object class="GtkSwitch" id="ringing-pause">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">True</property>
+                                        <property name="can-focus">True</property>
                                         <property name="valign">center</property>
-                                        <property name="action_name">settings.ringing-pause</property>
+                                        <property name="action-name">settings.ringing-pause</property>
                                         <accessibility>
                                           <relation type="controlled-by" target="ringing-pause-row"/>
                                           <relation type="labelled-by" target="ringing-pause-label"/>
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">1</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">1</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                   </object>
@@ -1609,9 +1616,9 @@ SPDX-License-Identifier: GPL-2.0-or-later
                     <child>
                       <object class="GtkLabel" id="talking-list-label">
                         <property name="visible">True</property>
-                        <property name="can_focus">False</property>
+                        <property name="can-focus">False</property>
                         <property name="halign">start</property>
-                        <property name="margin_bottom">12</property>
+                        <property name="margin-bottom">12</property>
                         <property name="label" translatable="yes">Ongoing Calls</property>
                         <attributes>
                           <attribute name="weight" value="bold"/>
@@ -1629,33 +1636,34 @@ SPDX-License-Identifier: GPL-2.0-or-later
                     <child>
                       <object class="GtkFrame">
                         <property name="visible">True</property>
-                        <property name="can_focus">False</property>
-                        <property name="label_xalign">0</property>
+                        <property name="can-focus">False</property>
+                        <property name="label-xalign">0</property>
                         <child>
                           <object class="GtkListBox" id="talking-list">
                             <property name="visible">True</property>
-                            <property name="can_focus">False</property>
+                            <property name="can-focus">False</property>
                             <property name="hexpand">True</property>
-                            <property name="selection_mode">none</property>
+                            <property name="selection-mode">none</property>
                             <signal name="keynav-failed" handler="_onKeynavFailed" swapped="no"/>
                             <signal name="row-activated" handler="_onToggleRowActivated" swapped="no"/>
                             <child>
                               <object class="GtkListBoxRow" id="talking-volume-row">
-                                <property name="height_request">56</property>
+                                <property name="height-request">56</property>
                                 <property name="visible">True</property>
-                                <property name="can_focus">True</property>
+                                <property name="can-focus">True</property>
                                 <property name="selectable">False</property>
                                 <child>
+                                  <!-- n-columns=3 n-rows=3 -->
                                   <object class="GtkGrid">
                                     <property name="visible">True</property>
-                                    <property name="can_focus">False</property>
-                                    <property name="margin_start">12</property>
-                                    <property name="margin_end">12</property>
-                                    <property name="column_spacing">12</property>
+                                    <property name="can-focus">False</property>
+                                    <property name="margin-start">12</property>
+                                    <property name="margin-end">12</property>
+                                    <property name="column-spacing">12</property>
                                     <child>
                                       <object class="GtkLabel" id="talking-volume-label">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">False</property>
+                                        <property name="can-focus">False</property>
                                         <property name="halign">start</property>
                                         <property name="valign">center</property>
                                         <property name="hexpand">True</property>
@@ -1667,24 +1675,23 @@ SPDX-License-Identifier: GPL-2.0-or-later
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">0</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">0</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                     <child>
                                       <object class="GtkMenuButton" id="talking-volume">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">True</property>
-                                        <property name="receives_default">True</property>
+                                        <property name="can-focus">True</property>
+                                        <property name="receives-default">True</property>
                                         <property name="halign">end</property>
                                         <property name="valign">center</property>
                                         <property name="relief">none</property>
-                                        <property name="menu_model">talking-volume-menu</property>
                                         <child>
                                           <object class="GtkImage">
                                             <property name="visible">True</property>
-                                            <property name="can_focus">False</property>
-                                            <property name="icon_name">audio-volume-high-symbolic</property>
+                                            <property name="can-focus">False</property>
+                                            <property name="icon-name">audio-volume-high-symbolic</property>
                                           </object>
                                         </child>
                                         <accessibility>
@@ -1693,9 +1700,30 @@ SPDX-License-Identifier: GPL-2.0-or-later
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">1</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">1</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
+                                    </child>
+                                    <child>
+                                      <placeholder/>
+                                    </child>
+                                    <child>
+                                      <placeholder/>
+                                    </child>
+                                    <child>
+                                      <placeholder/>
+                                    </child>
+                                    <child>
+                                      <placeholder/>
+                                    </child>
+                                    <child>
+                                      <placeholder/>
+                                    </child>
+                                    <child>
+                                      <placeholder/>
+                                    </child>
+                                    <child>
+                                      <placeholder/>
                                     </child>
                                   </object>
                                 </child>
@@ -1707,21 +1735,22 @@ SPDX-License-Identifier: GPL-2.0-or-later
                             </child>
                             <child>
                               <object class="GtkListBoxRow" id="talking-pause-row">
-                                <property name="height_request">56</property>
+                                <property name="height-request">56</property>
                                 <property name="visible">True</property>
-                                <property name="can_focus">True</property>
+                                <property name="can-focus">True</property>
                                 <property name="selectable">False</property>
                                 <child>
+                                  <!-- n-columns=3 n-rows=3 -->
                                   <object class="GtkGrid">
                                     <property name="visible">True</property>
-                                    <property name="can_focus">False</property>
-                                    <property name="margin_start">12</property>
-                                    <property name="margin_end">12</property>
-                                    <property name="column_spacing">12</property>
+                                    <property name="can-focus">False</property>
+                                    <property name="margin-start">12</property>
+                                    <property name="margin-end">12</property>
+                                    <property name="column-spacing">12</property>
                                     <child>
                                       <object class="GtkLabel" id="talking-pause-label">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">False</property>
+                                        <property name="can-focus">False</property>
                                         <property name="halign">start</property>
                                         <property name="valign">center</property>
                                         <property name="hexpand">True</property>
@@ -1733,25 +1762,46 @@ SPDX-License-Identifier: GPL-2.0-or-later
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">0</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">0</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                     <child>
                                       <object class="GtkSwitch" id="talking-pause">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">True</property>
+                                        <property name="can-focus">True</property>
                                         <property name="valign">center</property>
-                                        <property name="action_name">settings.talking-pause</property>
+                                        <property name="action-name">settings.talking-pause</property>
                                         <accessibility>
                                           <relation type="controlled-by" target="ringing-pause-row"/>
                                           <relation type="labelled-by" target="talking-pause-label"/>
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">1</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">1</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
+                                    </child>
+                                    <child>
+                                      <placeholder/>
+                                    </child>
+                                    <child>
+                                      <placeholder/>
+                                    </child>
+                                    <child>
+                                      <placeholder/>
+                                    </child>
+                                    <child>
+                                      <placeholder/>
+                                    </child>
+                                    <child>
+                                      <placeholder/>
+                                    </child>
+                                    <child>
+                                      <placeholder/>
+                                    </child>
+                                    <child>
+                                      <placeholder/>
                                     </child>
                                   </object>
                                 </child>
@@ -1763,21 +1813,22 @@ SPDX-License-Identifier: GPL-2.0-or-later
                             </child>
                             <child>
                               <object class="GtkListBoxRow" id="talking-microphone-row">
-                                <property name="height_request">56</property>
+                                <property name="height-request">56</property>
                                 <property name="visible">True</property>
-                                <property name="can_focus">True</property>
+                                <property name="can-focus">True</property>
                                 <property name="selectable">False</property>
                                 <child>
+                                  <!-- n-columns=3 n-rows=3 -->
                                   <object class="GtkGrid">
                                     <property name="visible">True</property>
-                                    <property name="can_focus">False</property>
-                                    <property name="margin_start">12</property>
-                                    <property name="margin_end">12</property>
-                                    <property name="column_spacing">12</property>
+                                    <property name="can-focus">False</property>
+                                    <property name="margin-start">12</property>
+                                    <property name="margin-end">12</property>
+                                    <property name="column-spacing">12</property>
                                     <child>
                                       <object class="GtkLabel" id="talking-microphone-label">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">False</property>
+                                        <property name="can-focus">False</property>
                                         <property name="halign">start</property>
                                         <property name="valign">center</property>
                                         <property name="hexpand">True</property>
@@ -1789,25 +1840,46 @@ SPDX-License-Identifier: GPL-2.0-or-later
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">0</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">0</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                     <child>
                                       <object class="GtkSwitch" id="talking-microphone">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">True</property>
+                                        <property name="can-focus">True</property>
                                         <property name="valign">center</property>
-                                        <property name="action_name">settings.talking-microphone</property>
+                                        <property name="action-name">settings.talking-microphone</property>
                                         <accessibility>
                                           <relation type="controlled-by" target="talking-microphone-row"/>
                                           <relation type="labelled-by" target="talking-microphone-label"/>
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">1</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">1</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
+                                    </child>
+                                    <child>
+                                      <placeholder/>
+                                    </child>
+                                    <child>
+                                      <placeholder/>
+                                    </child>
+                                    <child>
+                                      <placeholder/>
+                                    </child>
+                                    <child>
+                                      <placeholder/>
+                                    </child>
+                                    <child>
+                                      <placeholder/>
+                                    </child>
+                                    <child>
+                                      <placeholder/>
+                                    </child>
+                                    <child>
+                                      <placeholder/>
                                     </child>
                                   </object>
                                 </child>
@@ -1837,38 +1909,39 @@ SPDX-License-Identifier: GPL-2.0-or-later
           <packing>
             <property name="name">telephony</property>
             <property name="title" translatable="yes">Telephony</property>
-            <property name="icon_name">call-start-symbolic</property>
-            <property name="position">5</property>
+            <property name="icon-name">call-start-symbolic</property>
+            <property name="position">4</property>
           </packing>
         </child>
         <child>
           <object class="GtkScrolledWindow" id="shortcuts-page">
             <property name="visible">True</property>
-            <property name="can_focus">True</property>
-            <property name="hscrollbar_policy">never</property>
+            <property name="can-focus">True</property>
+            <property name="hscrollbar-policy">never</property>
             <child>
               <object class="GtkViewport">
                 <property name="visible">True</property>
-                <property name="can_focus">False</property>
-                <property name="shadow_type">none</property>
+                <property name="can-focus">False</property>
+                <property name="shadow-type">none</property>
                 <child>
                   <object class="GtkBox">
                     <property name="visible">True</property>
-                    <property name="can_focus">False</property>
-                    <property name="margin_start">48</property>
-                    <property name="margin_end">48</property>
-                    <property name="margin_top">32</property>
-                    <property name="margin_bottom">32</property>
+                    <property name="can-focus">False</property>
+                    <property name="margin-start">48</property>
+                    <property name="margin-end">48</property>
+                    <property name="margin-top">32</property>
+                    <property name="margin-bottom">32</property>
                     <property name="orientation">vertical</property>
                     <child>
+                      <!-- n-columns=2 n-rows=1 -->
                       <object class="GtkGrid" id="shortcuts-actions-title">
                         <property name="visible">True</property>
-                        <property name="can_focus">False</property>
-                        <property name="margin_bottom">12</property>
+                        <property name="can-focus">False</property>
+                        <property name="margin-bottom">12</property>
                         <child>
                           <object class="GtkLabel" id="action-shortcuts-label">
                             <property name="visible">True</property>
-                            <property name="can_focus">False</property>
+                            <property name="can-focus">False</property>
                             <property name="halign">start</property>
                             <property name="hexpand">True</property>
                             <property name="label" translatable="yes">Action Shortcuts</property>
@@ -1881,24 +1954,24 @@ SPDX-License-Identifier: GPL-2.0-or-later
                             </accessibility>
                           </object>
                           <packing>
-                            <property name="left_attach">0</property>
-                            <property name="top_attach">0</property>
+                            <property name="left-attach">0</property>
+                            <property name="top-attach">0</property>
                           </packing>
                         </child>
                         <child>
                           <object class="GtkButton" id="action-shortcuts-reset">
                             <property name="label" translatable="yes">Reset All…</property>
                             <property name="visible">True</property>
-                            <property name="can_focus">True</property>
-                            <property name="receives_default">True</property>
+                            <property name="can-focus">True</property>
+                            <property name="receives-default">True</property>
                             <signal name="clicked" handler="_onResetActionShortcuts" swapped="no"/>
                             <accessibility>
                               <relation type="labelled-by" target="action-shortcuts-label"/>
                             </accessibility>
                           </object>
                           <packing>
-                            <property name="left_attach">1</property>
-                            <property name="top_attach">0</property>
+                            <property name="left-attach">1</property>
+                            <property name="top-attach">0</property>
                           </packing>
                         </child>
                       </object>
@@ -1911,14 +1984,14 @@ SPDX-License-Identifier: GPL-2.0-or-later
                     <child>
                       <object class="GtkFrame" id="shortcuts-actions">
                         <property name="visible">True</property>
-                        <property name="can_focus">False</property>
-                        <property name="label_xalign">0</property>
+                        <property name="can-focus">False</property>
+                        <property name="label-xalign">0</property>
                         <child>
                           <object class="GtkListBox" id="shortcuts-actions-list">
                             <property name="visible">True</property>
-                            <property name="can_focus">False</property>
+                            <property name="can-focus">False</property>
                             <property name="hexpand">True</property>
-                            <property name="selection_mode">none</property>
+                            <property name="selection-mode">none</property>
                             <signal name="row-activated" handler="_onShortcutRowActivated" swapped="no"/>
                             <accessibility>
                               <relation type="labelled-by" target="action-shortcuts-label"/>
@@ -1940,35 +2013,179 @@ SPDX-License-Identifier: GPL-2.0-or-later
           <packing>
             <property name="name">shortcuts</property>
             <property name="title" translatable="yes">Shortcuts</property>
-            <property name="icon_name">preferences-desktop-keyboard-shortcuts-symbolic</property>
+            <property name="icon-name">preferences-desktop-keyboard-shortcuts-symbolic</property>
+            <property name="position">5</property>
+          </packing>
+        </child>
+        <child>
+          <object class="GtkScrolledWindow" id="photos-page">
+            <property name="name">photos-page</property>
+            <property name="visible">True</property>
+            <property name="can-focus">True</property>
+            <property name="shadow-type">in</property>
+            <child>
+              <object class="GtkViewport">
+                <property name="visible">True</property>
+                <property name="can-focus">False</property>
+                <child>
+                  <!-- n-columns=2 n-rows=4 -->
+                  <object class="GtkGrid">
+                    <property name="visible">True</property>
+                    <property name="can-focus">False</property>
+                    <property name="valign">start</property>
+                    <property name="column-spacing">12</property>
+                    <property name="row-homogeneous">True</property>
+                    <child>
+                      <object class="GtkLabel" id="remote-dir-label">
+                        <property name="visible">True</property>
+                        <property name="can-focus">False</property>
+                        <property name="halign">start</property>
+                        <property name="margin-start">8</property>
+                        <property name="margin-top">12</property>
+                        <property name="margin-bottom">12</property>
+                        <property name="label" translatable="yes">Mobile photo storage</property>
+                      </object>
+                      <packing>
+                        <property name="left-attach">0</property>
+                        <property name="top-attach">0</property>
+                      </packing>
+                    </child>
+                    <child>
+                      <object class="GtkLabel" id="local-dir-label">
+                        <property name="visible">True</property>
+                        <property name="can-focus">False</property>
+                        <property name="halign">start</property>
+                        <property name="margin-start">8</property>
+                        <property name="label" translatable="yes">Local photo directory</property>
+                      </object>
+                      <packing>
+                        <property name="left-attach">0</property>
+                        <property name="top-attach">1</property>
+                      </packing>
+                    </child>
+                    <child>
+                      <object class="GtkLabel" id="max-photo-age">
+                        <property name="visible">True</property>
+                        <property name="can-focus">False</property>
+                        <property name="halign">start</property>
+                        <property name="margin-start">8</property>
+                        <property name="label" translatable="yes">Photo max age (in months)</property>
+                      </object>
+                      <packing>
+                        <property name="left-attach">0</property>
+                        <property name="top-attach">2</property>
+                      </packing>
+                    </child>
+                    <child>
+                      <object class="GtkFileChooserButton" id="local-photo-path">
+                        <property name="visible">True</property>
+                        <property name="can-focus">False</property>
+                        <property name="halign">end</property>
+                        <property name="valign">center</property>
+                        <property name="margin-start">10</property>
+                        <property name="margin-end">8</property>
+                        <property name="action">select-folder</property>
+                        <property name="title" translatable="yes"/>
+                      </object>
+                      <packing>
+                        <property name="left-attach">1</property>
+                        <property name="top-attach">1</property>
+                      </packing>
+                    </child>
+                    <child>
+                      <object class="GtkScale" id="photo-max-age">
+                        <property name="visible">True</property>
+                        <property name="can-focus">True</property>
+                        <property name="valign">center</property>
+                        <property name="margin-start">10</property>
+                        <property name="margin-end">8</property>
+                        <property name="fill-level">120</property>
+                        <property name="round-digits">1</property>
+                        <property name="digits">0</property>
+                        <property name="value-pos">right</property>
+                      </object>
+                      <packing>
+                        <property name="left-attach">1</property>
+                        <property name="top-attach">2</property>
+                      </packing>
+                    </child>
+                    <child>
+                      <object class="GtkEntry" id="remote-dir">
+                        <property name="visible">True</property>
+                        <property name="can-focus">True</property>
+                        <property name="valign">center</property>
+                        <property name="margin-start">10</property>
+                        <property name="margin-end">8</property>
+                        <property name="max-width-chars">255</property>
+                      </object>
+                      <packing>
+                        <property name="left-attach">1</property>
+                        <property name="top-attach">0</property>
+                      </packing>
+                    </child>
+                    <child>
+                      <object class="GtkLabel" id="delete-enabled-label">
+                        <property name="visible">True</property>
+                        <property name="can-focus">False</property>
+                        <property name="halign">start</property>
+                        <property name="margin-start">8</property>
+                        <property name="label" translatable="yes">Can delete photo</property>
+                      </object>
+                      <packing>
+                        <property name="left-attach">0</property>
+                        <property name="top-attach">3</property>
+                      </packing>
+                    </child>
+                    <child>
+                      <object class="GtkSwitch" id="delete-enabled">
+                        <property name="visible">True</property>
+                        <property name="can-focus">True</property>
+                        <property name="halign">end</property>
+                        <property name="valign">center</property>
+                        <property name="margin-end">8</property>
+                      </object>
+                      <packing>
+                        <property name="left-attach">1</property>
+                        <property name="top-attach">3</property>
+                      </packing>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+          <packing>
+            <property name="name">photos</property>
+            <property name="title" translatable="yes">Photos</property>
+            <property name="icon-name">camera-photo</property>
             <property name="position">6</property>
           </packing>
         </child>
         <child>
           <object class="GtkScrolledWindow" id="advanced-page">
             <property name="visible">True</property>
-            <property name="can_focus">True</property>
-            <property name="hscrollbar_policy">never</property>
+            <property name="can-focus">True</property>
+            <property name="hscrollbar-policy">never</property>
             <child>
               <object class="GtkViewport">
                 <property name="visible">True</property>
-                <property name="can_focus">False</property>
-                <property name="shadow_type">none</property>
+                <property name="can-focus">False</property>
+                <property name="shadow-type">none</property>
                 <child>
                   <object class="GtkBox">
                     <property name="visible">True</property>
-                    <property name="can_focus">False</property>
-                    <property name="margin_start">48</property>
-                    <property name="margin_end">48</property>
-                    <property name="margin_top">32</property>
-                    <property name="margin_bottom">32</property>
+                    <property name="can-focus">False</property>
+                    <property name="margin-start">48</property>
+                    <property name="margin-end">48</property>
+                    <property name="margin-top">32</property>
+                    <property name="margin-bottom">32</property>
                     <property name="orientation">vertical</property>
                     <child>
                       <object class="GtkLabel" id="plugins-label">
                         <property name="visible">True</property>
-                        <property name="can_focus">False</property>
+                        <property name="can-focus">False</property>
                         <property name="halign">start</property>
-                        <property name="margin_bottom">12</property>
+                        <property name="margin-bottom">12</property>
                         <property name="hexpand">True</property>
                         <property name="label" translatable="yes">Plugins</property>
                         <attributes>
@@ -1987,15 +2204,15 @@ SPDX-License-Identifier: GPL-2.0-or-later
                     <child>
                       <object class="GtkFrame">
                         <property name="visible">True</property>
-                        <property name="can_focus">False</property>
-                        <property name="margin_bottom">32</property>
-                        <property name="label_xalign">0</property>
+                        <property name="can-focus">False</property>
+                        <property name="margin-bottom">32</property>
+                        <property name="label-xalign">0</property>
                         <child>
                           <object class="GtkListBox" id="plugin-list">
                             <property name="visible">True</property>
-                            <property name="can_focus">False</property>
+                            <property name="can-focus">False</property>
                             <property name="hexpand">True</property>
-                            <property name="selection_mode">none</property>
+                            <property name="selection-mode">none</property>
                             <signal name="keynav-failed" handler="_onKeynavFailed" swapped="no"/>
                             <signal name="row-activated" handler="_onSectionRowActivated" swapped="no"/>
                             <accessibility>
@@ -2013,9 +2230,9 @@ SPDX-License-Identifier: GPL-2.0-or-later
                     <child>
                       <object class="GtkLabel" id="experimental-label">
                         <property name="visible">True</property>
-                        <property name="can_focus">False</property>
+                        <property name="can-focus">False</property>
                         <property name="halign">start</property>
-                        <property name="margin_bottom">12</property>
+                        <property name="margin-bottom">12</property>
                         <property name="hexpand">True</property>
                         <property name="label" translatable="yes">Experimental</property>
                         <attributes>
@@ -2034,32 +2251,33 @@ SPDX-License-Identifier: GPL-2.0-or-later
                     <child>
                       <object class="GtkFrame">
                         <property name="visible">True</property>
-                        <property name="can_focus">False</property>
-                        <property name="label_xalign">0</property>
+                        <property name="can-focus">False</property>
+                        <property name="label-xalign">0</property>
                         <child>
                           <object class="GtkListBox" id="experimental-list">
                             <property name="visible">True</property>
-                            <property name="can_focus">False</property>
+                            <property name="can-focus">False</property>
                             <property name="hexpand">True</property>
-                            <property name="selection_mode">none</property>
+                            <property name="selection-mode">none</property>
                             <signal name="keynav-failed" handler="_onKeynavFailed" swapped="no"/>
                             <child>
                               <object class="GtkListBoxRow" id="device-cache-row">
-                                <property name="height_request">56</property>
+                                <property name="height-request">56</property>
                                 <property name="visible">True</property>
-                                <property name="can_focus">True</property>
+                                <property name="can-focus">True</property>
                                 <property name="selectable">False</property>
                                 <child>
+                                  <!-- n-columns=2 n-rows=1 -->
                                   <object class="GtkGrid">
                                     <property name="visible">True</property>
-                                    <property name="can_focus">False</property>
-                                    <property name="margin_start">12</property>
-                                    <property name="margin_end">12</property>
-                                    <property name="column_spacing">12</property>
+                                    <property name="can-focus">False</property>
+                                    <property name="margin-start">12</property>
+                                    <property name="margin-end">12</property>
+                                    <property name="column-spacing">12</property>
                                     <child>
                                       <object class="GtkLabel" id="device-cache-label">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">False</property>
+                                        <property name="can-focus">False</property>
                                         <property name="halign">start</property>
                                         <property name="valign">center</property>
                                         <property name="hexpand">True</property>
@@ -2071,25 +2289,26 @@ SPDX-License-Identifier: GPL-2.0-or-later
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">0</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">0</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                     <child>
                                       <object class="GtkButton" id="device-cache">
+                                        <property name="label" translatable="yes">Clear Cache…</property>
                                         <property name="visible">True</property>
-                                        <property name="can_focus">True</property>
+                                        <property name="can-focus">True</property>
+                                        <property name="receives-default">False</property>
                                         <property name="halign">end</property>
                                         <property name="valign">center</property>
-                                        <property name="action_name">device.clearCache</property>
-                                        <property name="label" translatable="yes">Clear Cache…</property>
+                                        <property name="action-name">device.clearCache</property>
                                         <accessibility>
                                           <relation type="labelled-by" target="device-cache-label"/>
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">1</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">1</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                   </object>
@@ -2101,22 +2320,23 @@ SPDX-License-Identifier: GPL-2.0-or-later
                             </child>
                             <child>
                               <object class="GtkListBoxRow" id="legacy-sms-row">
-                                <property name="height_request">56</property>
+                                <property name="height-request">56</property>
                                 <property name="visible">True</property>
-                                <property name="can_focus">True</property>
-                                <property name="action_name">settings.legacy-sms</property>
+                                <property name="can-focus">True</property>
+                                <property name="action-name">settings.legacy-sms</property>
                                 <property name="selectable">False</property>
                                 <child>
+                                  <!-- n-columns=2 n-rows=1 -->
                                   <object class="GtkGrid">
                                     <property name="visible">True</property>
-                                    <property name="can_focus">False</property>
-                                    <property name="margin_start">12</property>
-                                    <property name="margin_end">12</property>
-                                    <property name="column_spacing">12</property>
+                                    <property name="can-focus">False</property>
+                                    <property name="margin-start">12</property>
+                                    <property name="margin-end">12</property>
+                                    <property name="column-spacing">12</property>
                                     <child>
                                       <object class="GtkLabel" id="legacy-sms-label">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">False</property>
+                                        <property name="can-focus">False</property>
                                         <property name="halign">start</property>
                                         <property name="valign">center</property>
                                         <property name="hexpand">True</property>
@@ -2128,25 +2348,25 @@ SPDX-License-Identifier: GPL-2.0-or-later
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">0</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">0</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                     <child>
                                       <object class="GtkSwitch" id="legacy-sms">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">True</property>
+                                        <property name="can-focus">True</property>
                                         <property name="halign">end</property>
                                         <property name="valign">center</property>
-                                        <property name="action_name">settings.legacy-sms</property>
+                                        <property name="action-name">settings.legacy-sms</property>
                                         <accessibility>
                                           <relation type="controlled-by" target="legacy-sms-row"/>
                                           <relation type="labelled-by" target="legacy-sms-label"/>
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">1</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">1</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                   </object>
@@ -2159,21 +2379,22 @@ SPDX-License-Identifier: GPL-2.0-or-later
                             </child>
                             <child>
                               <object class="GtkListBoxRow" id="sftp">
-                                <property name="height_request">56</property>
+                                <property name="height-request">56</property>
                                 <property name="visible">True</property>
-                                <property name="can_focus">True</property>
+                                <property name="can-focus">True</property>
                                 <property name="selectable">False</property>
                                 <child>
+                                  <!-- n-columns=2 n-rows=1 -->
                                   <object class="GtkGrid">
                                     <property name="visible">True</property>
-                                    <property name="can_focus">False</property>
-                                    <property name="margin_start">12</property>
-                                    <property name="margin_end">12</property>
-                                    <property name="column_spacing">12</property>
+                                    <property name="can-focus">False</property>
+                                    <property name="margin-start">12</property>
+                                    <property name="margin-end">12</property>
+                                    <property name="column-spacing">12</property>
                                     <child>
                                       <object class="GtkLabel" id="sftp-automount-label">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">False</property>
+                                        <property name="can-focus">False</property>
                                         <property name="halign">start</property>
                                         <property name="valign">center</property>
                                         <property name="hexpand">True</property>
@@ -2185,25 +2406,25 @@ SPDX-License-Identifier: GPL-2.0-or-later
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">0</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">0</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                     <child>
                                       <object class="GtkSwitch" id="sftp-automount">
                                         <property name="visible">True</property>
-                                        <property name="can_focus">True</property>
+                                        <property name="can-focus">True</property>
                                         <property name="halign">end</property>
                                         <property name="valign">center</property>
-                                        <property name="action_name">settings.automount</property>
+                                        <property name="action-name">settings.automount</property>
                                         <accessibility>
                                           <relation type="controlled-by" target="sftp"/>
                                           <relation type="labelled-by" target="sftp-automount-label"/>
                                         </accessibility>
                                       </object>
                                       <packing>
-                                        <property name="left_attach">1</property>
-                                        <property name="top_attach">0</property>
+                                        <property name="left-attach">1</property>
+                                        <property name="top-attach">0</property>
                                       </packing>
                                     </child>
                                   </object>
@@ -2212,6 +2433,52 @@ SPDX-License-Identifier: GPL-2.0-or-later
                                   <relation type="controller-for" target="sftp-automount"/>
                                   <relation type="labelled-by" target="sftp-automount-label"/>
                                 </accessibility>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkListBoxRow" id="packet-logging-row">
+                                <property name="height-request">56</property>
+                                <property name="visible">True</property>
+                                <property name="can-focus">True</property>
+                                <property name="selectable">False</property>
+                                <child>
+                                  <!-- n-columns=2 n-rows=1 -->
+                                  <object class="GtkGrid">
+                                    <property name="visible">True</property>
+                                    <property name="can-focus">False</property>
+                                    <property name="margin-start">12</property>
+                                    <property name="margin-end">12</property>
+                                    <property name="column-spacing">12</property>
+                                    <child>
+                                      <object class="GtkLabel" id="packet-logging-label">
+                                        <property name="visible">True</property>
+                                        <property name="can-focus">False</property>
+                                        <property name="halign">start</property>
+                                        <property name="valign">center</property>
+                                        <property name="hexpand">True</property>
+                                        <property name="vexpand">True</property>
+                                        <property name="label" translatable="yes">Log exchanges</property>
+                                      </object>
+                                      <packing>
+                                        <property name="left-attach">0</property>
+                                        <property name="top-attach">0</property>
+                                      </packing>
+                                    </child>
+                                    <child>
+                                      <object class="GtkSwitch" id="debug-packets">
+                                        <property name="visible">True</property>
+                                        <property name="can-focus">True</property>
+                                        <property name="halign">end</property>
+                                        <property name="valign">center</property>
+                                        <property name="action-name">settings.debug-packets</property>
+                                      </object>
+                                      <packing>
+                                        <property name="left-attach">1</property>
+                                        <property name="top-attach">0</property>
+                                      </packing>
+                                    </child>
+                                  </object>
+                                </child>
                               </object>
                             </child>
                             <accessibility>
@@ -2234,7 +2501,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
           <packing>
             <property name="name">advanced</property>
             <property name="title" translatable="yes">Advanced</property>
-            <property name="icon_name">preferences-system-symbolic</property>
+            <property name="icon-name">preferences-system-symbolic</property>
             <property name="position">7</property>
           </packing>
         </child>
@@ -2243,34 +2510,34 @@ SPDX-License-Identifier: GPL-2.0-or-later
         </accessibility>
       </object>
       <packing>
-        <property name="left_attach">2</property>
-        <property name="top_attach">1</property>
+        <property name="left-attach">2</property>
+        <property name="top-attach">1</property>
       </packing>
     </child>
     <child>
       <object class="GtkListBox" id="sidebar">
         <property name="visible">True</property>
-        <property name="can_focus">False</property>
+        <property name="can-focus">False</property>
         <property name="vexpand">True</property>
         <signal name="row-selected" handler="_onSwitcherRowSelected" swapped="no"/>
         <child>
           <object class="GtkListBoxRow" id="sharing">
             <property name="visible">True</property>
-            <property name="can_focus">True</property>
+            <property name="can-focus">True</property>
             <child>
               <object class="GtkBox">
                 <property name="visible">True</property>
-                <property name="can_focus">False</property>
-                <property name="margin_start">8</property>
-                <property name="margin_end">8</property>
-                <property name="margin_top">12</property>
-                <property name="margin_bottom">12</property>
+                <property name="can-focus">False</property>
+                <property name="margin-start">8</property>
+                <property name="margin-end">8</property>
+                <property name="margin-top">12</property>
+                <property name="margin-bottom">12</property>
                 <property name="spacing">12</property>
                 <child>
                   <object class="GtkImage">
                     <property name="visible">True</property>
-                    <property name="can_focus">False</property>
-                    <property name="icon_name">emblem-shared-symbolic</property>
+                    <property name="can-focus">False</property>
+                    <property name="icon-name">emblem-shared-symbolic</property>
                   </object>
                   <packing>
                     <property name="expand">False</property>
@@ -2281,10 +2548,10 @@ SPDX-License-Identifier: GPL-2.0-or-later
                 <child>
                   <object class="GtkLabel">
                     <property name="visible">True</property>
-                    <property name="can_focus">False</property>
+                    <property name="can-focus">False</property>
                     <property name="halign">start</property>
                     <property name="label" translatable="yes">Sharing</property>
-                    <property name="use_markup">True</property>
+                    <property name="use-markup">True</property>
                   </object>
                   <packing>
                     <property name="expand">False</property>
@@ -2302,21 +2569,21 @@ SPDX-License-Identifier: GPL-2.0-or-later
         <child>
           <object class="GtkListBoxRow" id="battery">
             <property name="visible">True</property>
-            <property name="can_focus">True</property>
+            <property name="can-focus">True</property>
             <child>
               <object class="GtkBox">
                 <property name="visible">True</property>
-                <property name="can_focus">False</property>
-                <property name="margin_start">8</property>
-                <property name="margin_end">8</property>
-                <property name="margin_top">12</property>
-                <property name="margin_bottom">12</property>
+                <property name="can-focus">False</property>
+                <property name="margin-start">8</property>
+                <property name="margin-end">8</property>
+                <property name="margin-top">12</property>
+                <property name="margin-bottom">12</property>
                 <property name="spacing">12</property>
                 <child>
                   <object class="GtkImage">
                     <property name="visible">True</property>
-                    <property name="can_focus">False</property>
-                    <property name="icon_name">battery-symbolic</property>
+                    <property name="can-focus">False</property>
+                    <property name="icon-name">battery-symbolic</property>
                   </object>
                   <packing>
                     <property name="expand">False</property>
@@ -2327,10 +2594,10 @@ SPDX-License-Identifier: GPL-2.0-or-later
                 <child>
                   <object class="GtkLabel">
                     <property name="visible">True</property>
-                    <property name="can_focus">False</property>
+                    <property name="can-focus">False</property>
                     <property name="halign">start</property>
                     <property name="label" translatable="yes">Battery</property>
-                    <property name="use_markup">True</property>
+                    <property name="use-markup">True</property>
                   </object>
                   <packing>
                     <property name="expand">False</property>
@@ -2348,21 +2615,21 @@ SPDX-License-Identifier: GPL-2.0-or-later
         <child>
           <object class="GtkListBoxRow" id="runcommand">
             <property name="visible">True</property>
-            <property name="can_focus">True</property>
+            <property name="can-focus">True</property>
             <child>
               <object class="GtkBox">
                 <property name="visible">True</property>
-                <property name="can_focus">False</property>
-                <property name="margin_start">8</property>
-                <property name="margin_end">8</property>
-                <property name="margin_top">12</property>
-                <property name="margin_bottom">12</property>
+                <property name="can-focus">False</property>
+                <property name="margin-start">8</property>
+                <property name="margin-end">8</property>
+                <property name="margin-top">12</property>
+                <property name="margin-bottom">12</property>
                 <property name="spacing">12</property>
                 <child>
                   <object class="GtkImage">
                     <property name="visible">True</property>
-                    <property name="can_focus">False</property>
-                    <property name="icon_name">system-run-symbolic</property>
+                    <property name="can-focus">False</property>
+                    <property name="icon-name">system-run-symbolic</property>
                   </object>
                   <packing>
                     <property name="expand">False</property>
@@ -2373,10 +2640,10 @@ SPDX-License-Identifier: GPL-2.0-or-later
                 <child>
                   <object class="GtkLabel">
                     <property name="visible">True</property>
-                    <property name="can_focus">False</property>
+                    <property name="can-focus">False</property>
                     <property name="halign">start</property>
                     <property name="label" translatable="yes">Commands</property>
-                    <property name="use_markup">True</property>
+                    <property name="use-markup">True</property>
                   </object>
                   <packing>
                     <property name="expand">False</property>
@@ -2394,21 +2661,21 @@ SPDX-License-Identifier: GPL-2.0-or-later
         <child>
           <object class="GtkListBoxRow" id="notification">
             <property name="visible">True</property>
-            <property name="can_focus">True</property>
+            <property name="can-focus">True</property>
             <child>
               <object class="GtkBox">
                 <property name="visible">True</property>
-                <property name="can_focus">False</property>
-                <property name="margin_start">8</property>
-                <property name="margin_end">8</property>
-                <property name="margin_top">12</property>
-                <property name="margin_bottom">12</property>
+                <property name="can-focus">False</property>
+                <property name="margin-start">8</property>
+                <property name="margin-end">8</property>
+                <property name="margin-top">12</property>
+                <property name="margin-bottom">12</property>
                 <property name="spacing">12</property>
                 <child>
                   <object class="GtkImage">
                     <property name="visible">True</property>
-                    <property name="can_focus">False</property>
-                    <property name="icon_name">preferences-system-notifications-symbolic</property>
+                    <property name="can-focus">False</property>
+                    <property name="icon-name">preferences-system-notifications-symbolic</property>
                   </object>
                   <packing>
                     <property name="expand">False</property>
@@ -2419,10 +2686,10 @@ SPDX-License-Identifier: GPL-2.0-or-later
                 <child>
                   <object class="GtkLabel">
                     <property name="visible">True</property>
-                    <property name="can_focus">False</property>
+                    <property name="can-focus">False</property>
                     <property name="halign">start</property>
                     <property name="label" translatable="yes">Notifications</property>
-                    <property name="use_markup">True</property>
+                    <property name="use-markup">True</property>
                   </object>
                   <packing>
                     <property name="expand">False</property>
@@ -2440,21 +2707,21 @@ SPDX-License-Identifier: GPL-2.0-or-later
         <child>
           <object class="GtkListBoxRow" id="telephony">
             <property name="visible">True</property>
-            <property name="can_focus">True</property>
+            <property name="can-focus">True</property>
             <child>
               <object class="GtkBox">
                 <property name="visible">True</property>
-                <property name="can_focus">False</property>
-                <property name="margin_start">8</property>
-                <property name="margin_end">8</property>
-                <property name="margin_top">12</property>
-                <property name="margin_bottom">12</property>
+                <property name="can-focus">False</property>
+                <property name="margin-start">8</property>
+                <property name="margin-end">8</property>
+                <property name="margin-top">12</property>
+                <property name="margin-bottom">12</property>
                 <property name="spacing">12</property>
                 <child>
                   <object class="GtkImage">
                     <property name="visible">True</property>
-                    <property name="can_focus">False</property>
-                    <property name="icon_name">call-start-symbolic</property>
+                    <property name="can-focus">False</property>
+                    <property name="icon-name">call-start-symbolic</property>
                   </object>
                   <packing>
                     <property name="expand">False</property>
@@ -2465,10 +2732,10 @@ SPDX-License-Identifier: GPL-2.0-or-later
                 <child>
                   <object class="GtkLabel">
                     <property name="visible">True</property>
-                    <property name="can_focus">False</property>
+                    <property name="can-focus">False</property>
                     <property name="halign">start</property>
                     <property name="label" translatable="yes">Telephony</property>
-                    <property name="use_markup">True</property>
+                    <property name="use-markup">True</property>
                   </object>
                   <packing>
                     <property name="expand">False</property>
@@ -2486,21 +2753,21 @@ SPDX-License-Identifier: GPL-2.0-or-later
         <child>
           <object class="GtkListBoxRow" id="shortcuts">
             <property name="visible">True</property>
-            <property name="can_focus">True</property>
+            <property name="can-focus">True</property>
             <child>
               <object class="GtkBox">
                 <property name="visible">True</property>
-                <property name="can_focus">False</property>
-                <property name="margin_start">8</property>
-                <property name="margin_end">8</property>
-                <property name="margin_top">12</property>
-                <property name="margin_bottom">12</property>
+                <property name="can-focus">False</property>
+                <property name="margin-start">8</property>
+                <property name="margin-end">8</property>
+                <property name="margin-top">12</property>
+                <property name="margin-bottom">12</property>
                 <property name="spacing">12</property>
                 <child>
                   <object class="GtkImage">
                     <property name="visible">True</property>
-                    <property name="can_focus">False</property>
-                    <property name="icon_name">preferences-desktop-keyboard-shortcuts-symbolic</property>
+                    <property name="can-focus">False</property>
+                    <property name="icon-name">preferences-desktop-keyboard-shortcuts-symbolic</property>
                   </object>
                   <packing>
                     <property name="expand">False</property>
@@ -2511,10 +2778,10 @@ SPDX-License-Identifier: GPL-2.0-or-later
                 <child>
                   <object class="GtkLabel">
                     <property name="visible">True</property>
-                    <property name="can_focus">False</property>
+                    <property name="can-focus">False</property>
                     <property name="halign">start</property>
                     <property name="label" translatable="yes">Keyboard Shortcuts</property>
-                    <property name="use_markup">True</property>
+                    <property name="use-markup">True</property>
                   </object>
                   <packing>
                     <property name="expand">False</property>
@@ -2530,23 +2797,23 @@ SPDX-License-Identifier: GPL-2.0-or-later
           </object>
         </child>
         <child>
-          <object class="GtkListBoxRow" id="advanced">
+          <object class="GtkListBoxRow" id="photos">
             <property name="visible">True</property>
-            <property name="can_focus">True</property>
+            <property name="can-focus">True</property>
             <child>
               <object class="GtkBox">
                 <property name="visible">True</property>
-                <property name="can_focus">False</property>
-                <property name="margin_start">8</property>
-                <property name="margin_end">8</property>
-                <property name="margin_top">12</property>
-                <property name="margin_bottom">12</property>
+                <property name="can-focus">False</property>
+                <property name="margin-start">8</property>
+                <property name="margin-end">9</property>
+                <property name="margin-top">12</property>
+                <property name="margin-bottom">12</property>
                 <property name="spacing">12</property>
                 <child>
                   <object class="GtkImage">
                     <property name="visible">True</property>
-                    <property name="can_focus">False</property>
-                    <property name="icon_name">preferences-system-symbolic</property>
+                    <property name="can-focus">False</property>
+                    <property name="icon-name">camera-photo</property>
                   </object>
                   <packing>
                     <property name="expand">False</property>
@@ -2557,10 +2824,53 @@ SPDX-License-Identifier: GPL-2.0-or-later
                 <child>
                   <object class="GtkLabel">
                     <property name="visible">True</property>
-                    <property name="can_focus">False</property>
+                    <property name="can-focus">False</property>
+                    <property name="halign">start</property>
+                    <property name="margin-left">12</property>
+                    <property name="label" translatable="yes">Photos</property>
+                  </object>
+                  <packing>
+                    <property name="expand">False</property>
+                    <property name="fill">True</property>
+                    <property name="position">1</property>
+                  </packing>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="GtkListBoxRow" id="advanced">
+            <property name="visible">True</property>
+            <property name="can-focus">True</property>
+            <child>
+              <object class="GtkBox">
+                <property name="visible">True</property>
+                <property name="can-focus">False</property>
+                <property name="margin-start">8</property>
+                <property name="margin-end">8</property>
+                <property name="margin-top">12</property>
+                <property name="margin-bottom">12</property>
+                <property name="spacing">12</property>
+                <child>
+                  <object class="GtkImage">
+                    <property name="visible">True</property>
+                    <property name="can-focus">False</property>
+                    <property name="icon-name">preferences-system-symbolic</property>
+                  </object>
+                  <packing>
+                    <property name="expand">False</property>
+                    <property name="fill">True</property>
+                    <property name="position">0</property>
+                  </packing>
+                </child>
+                <child>
+                  <object class="GtkLabel">
+                    <property name="visible">True</property>
+                    <property name="can-focus">False</property>
                     <property name="halign">start</property>
                     <property name="label" translatable="yes">Advanced</property>
-                    <property name="use_markup">True</property>
+                    <property name="use-markup">True</property>
                   </object>
                   <packing>
                     <property name="expand">False</property>
@@ -2575,57 +2885,51 @@ SPDX-License-Identifier: GPL-2.0-or-later
             </accessibility>
           </object>
         </child>
+        <accessibility>
+          <relation type="controller-for" target="stack"/>
+        </accessibility>
         <child internal-child="accessible">
           <object class="AtkObject" id="sidebar-atkobject">
             <property name="AtkObject::accessible-name" translatable="yes">Device Settings</property>
           </object>
         </child>
-        <accessibility>
-          <relation type="controller-for" target="stack"/>
-        </accessibility>
       </object>
       <packing>
-        <property name="left_attach">0</property>
-        <property name="top_attach">1</property>
+        <property name="left-attach">0</property>
+        <property name="top-attach">1</property>
       </packing>
     </child>
     <child>
       <object class="GtkSeparator">
         <property name="visible">True</property>
-        <property name="can_focus">False</property>
+        <property name="can-focus">False</property>
         <property name="orientation">vertical</property>
       </object>
       <packing>
-        <property name="left_attach">1</property>
-        <property name="top_attach">1</property>
+        <property name="left-attach">1</property>
+        <property name="top-attach">1</property>
       </packing>
     </child>
     <child>
       <object class="GtkRevealer" id="infobar">
         <property name="visible">True</property>
-        <property name="can_focus">False</property>
+        <property name="can-focus">False</property>
         <child>
           <object class="GtkInfoBar">
             <property name="visible">True</property>
-            <property name="can_focus">False</property>
+            <property name="can-focus">False</property>
             <child internal-child="action_area">
               <object class="GtkButtonBox">
-                <property name="can_focus">False</property>
+                <property name="can-focus">False</property>
                 <property name="spacing">6</property>
-                <property name="layout_style">end</property>
-                <child>
-                  <placeholder/>
-                </child>
-                <child>
-                  <placeholder/>
-                </child>
+                <property name="layout-style">end</property>
                 <child>
                   <object class="GtkButton">
                     <property name="label" translatable="yes">Pair</property>
                     <property name="visible">True</property>
-                    <property name="can_focus">True</property>
-                    <property name="receives_default">True</property>
-                    <property name="action_name">settings.pair</property>
+                    <property name="can-focus">True</property>
+                    <property name="receives-default">True</property>
+                    <property name="action-name">settings.pair</property>
                   </object>
                   <packing>
                     <property name="expand">True</property>
@@ -2642,16 +2946,17 @@ SPDX-License-Identifier: GPL-2.0-or-later
             </child>
             <child internal-child="content_area">
               <object class="GtkBox">
-                <property name="can_focus">False</property>
+                <property name="can-focus">False</property>
                 <property name="spacing">6</property>
                 <child>
+                  <!-- n-columns=1 n-rows=2 -->
                   <object class="GtkGrid">
                     <property name="visible">True</property>
-                    <property name="can_focus">False</property>
+                    <property name="can-focus">False</property>
                     <child>
                       <object class="GtkLabel">
                         <property name="visible">True</property>
-                        <property name="can_focus">False</property>
+                        <property name="can-focus">False</property>
                         <property name="halign">start</property>
                         <property name="label" translatable="yes">Device is unpaired</property>
                         <attributes>
@@ -2659,20 +2964,20 @@ SPDX-License-Identifier: GPL-2.0-or-later
                         </attributes>
                       </object>
                       <packing>
-                        <property name="left_attach">0</property>
-                        <property name="top_attach">0</property>
+                        <property name="left-attach">0</property>
+                        <property name="top-attach">0</property>
                       </packing>
                     </child>
                     <child>
                       <object class="GtkLabel">
                         <property name="visible">True</property>
-                        <property name="can_focus">False</property>
+                        <property name="can-focus">False</property>
                         <property name="halign">start</property>
                         <property name="label" translatable="yes">You may configure this device before pairing</property>
                       </object>
                       <packing>
-                        <property name="left_attach">0</property>
-                        <property name="top_attach">1</property>
+                        <property name="left-attach">0</property>
+                        <property name="top-attach">1</property>
                       </packing>
                     </child>
                   </object>
@@ -2696,14 +3001,13 @@ SPDX-License-Identifier: GPL-2.0-or-later
         </style>
       </object>
       <packing>
-        <property name="left_attach">0</property>
-        <property name="top_attach">0</property>
+        <property name="left-attach">0</property>
+        <property name="top-attach">0</property>
         <property name="width">3</property>
       </packing>
     </child>
   </template>
-
-  <!-- Device Menu -->
+    <!-- Device Menu -->
   <menu id="device-menu">
     <section>
       <item>
